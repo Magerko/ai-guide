@@ -89,7 +89,7 @@ import Sources from '../../../../components/Sources.astro';
 
 Поэтому смотри не на то, как сервис называется, а на то, что он умеет делать за тебя.
 
-Граница между чатом и агентом размыта. Обычные чат-сервисы уже пользуются инструментами, которые читают: ChatGPT и Claude ищут в интернете и для части задач с таблицами запускают программу для подсчёта. ChatGPT ещё и ставит напоминания, в том числе на бесплатном плане, а это уже действие. Где что есть, записано на странице <a href={pageUrl('ru', 'reference/services')}>«AI-сервисы: справка на дату»</a>, раздел «AI-агенты и режимы действий».
+Граница между чатом и агентом размыта. Обычные чат-сервисы уже пользуются инструментами, которые читают: ChatGPT и Claude ищут в интернете и для части задач с таблицами запускают программу для подсчёта. ChatGPT ещё и ставит напоминания (по справке OpenAI, в том числе на бесплатном плане; страница цен пишет «No»), а это уже действие. Где что есть, записано на странице <a href={pageUrl('ru', 'reference/services')}>«AI-сервисы: справка на дату»</a>, раздел «AI-агенты и режимы действий».
 
 <Evidence level="B" />
 
@@ -121,7 +121,7 @@ import Sources from '../../../../components/Sources.astro';
 
 ### Когда агент не нужен
 
-Я думаю, агент полезен, когда шагов много, они в разных местах (календарь, почта, сайт) и заранее неизвестно, какие именно. Не нужен, когда действие одно или оно повторяется: ежедневное напоминание лучше поставить в телефоне, оно одинаковое и потому предсказуемое.
+Я думаю, агент полезен, когда шагов много, они в разных местах (календарь, почта, сайт) и заранее неизвестно, какие именно. Не нужен, когда действие одно или оно повторяется: ежедневное напоминание лучше поставить в телефоне, оно одинаковое и потому предсказуемое. Как записать повторяющееся дело шаблоном и когда стоит запускать его без тебя, разобрано в уроке <a href={pageUrl('ru', 'basics/13-first-automations')}>«Мои первые простые автоматизации»</a>.
 
 Anthropic и OpenAI советуют начинать с самого простого решения, а агента брать там, где шаги заранее не предсказать. Измерений они не приводят.
 
@@ -141,7 +141,7 @@ Anthropic и OpenAI советуют начинать с самого прост
 
 **Часть 1. Что чат сделал на самом деле.**
 
-Заранее: ответ «я не умею ставить напоминания» — нормальный исход, а не сбой упражнения. По справке, напоминания подтверждены только у ChatGPT; другие сервисы я не проверял.
+Заранее: ответ «я не умею ставить напоминания» — нормальный исход, а не сбой упражнения. По справке, напоминания подтверждены только у ChatGPT; про запланированные задачи других сервисов смотри <a href={pageUrl('ru', 'reference/services')}>справочную страницу</a>.
 
 1. Начни новый разговор и отправь, ничего не меняя:
 
@@ -198,7 +198,7 @@ Anthropic и OpenAI советуют начинать с самого прост
 </Check>
 
 <Check question="Ты пишешь чату «напомни мне завтра в 9», он отвечает «Хорошо, напомню». Напомнит ли?">
-Только если у сервиса есть такое действие и оно выполнено. Напоминания есть у некоторых сервисов даже на бесплатном плане, так что «напомню» может оказаться правдой. Узнаёшь это по результату: напоминание пришло в назначенное время — напомнил; нет — «напомню» было просто текстом.
+Только если у сервиса есть такое действие и оно выполнено. Напоминания есть у некоторых сервисов, у ChatGPT, по справке OpenAI, даже на бесплатном плане (страница цен пишет «No»), так что «напомню» может оказаться правдой. Узнаёшь это по результату: напоминание пришло в назначенное время — напомнил; нет — «напомню» было просто текстом.
 </Check>
 
 <Check question="Для ежедневного напоминания выпить таблетку нужен агент?">
@@ -278,19 +278,19 @@ Anthropic и OpenAI советуют начинать с самого прост
    Ссылки (на английском): [Anthropic](https://www.anthropic.com/engineering/building-effective-agents), [OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Microsoft Learn](https://learn.microsoft.com/en-us/agents/design-guidelines/intro-to-agents), [Microsoft FAQ](https://www.microsoft.com/en-us/copilot/ai-knowledge/ai-agents-faq), [Google ADK](https://adk.dev/agents/).
 
 3. **Чат-сервисы, которые уже пользуются инструментами.**
-   Что подтверждает: ChatGPT и Claude ищут в интернете и запускают программу для части задач с таблицами (источники шестого и седьмого уроков); в ChatGPT есть запланированные задачи, в том числе на бесплатном плане, с ограничениями: на бесплатном плане время задаётся гибким окном (утро, день, вечер), точное время только на платных; уведомление приходит на устройство или по почте. Список задач лежит в разделе Scheduled, там же задачу можно изменить, приостановить или удалить; о создании задачи ChatGPT сообщает в разговоре.
-   Насколько верить: **B** — справки компаний. О случае, когда модель написала «напомню», но задачу не создала, справка ничего не говорит. Для Claude, Gemini и Copilot напоминания я не проверял.
+   Что подтверждает: ChatGPT и Claude ищут в интернете и запускают программу для части задач с таблицами (источники шестого и седьмого уроков); в ChatGPT есть запланированные задачи, по справке OpenAI, в том числе на бесплатном плане (страница цен пишет «No»), с ограничениями: на бесплатном плане время задаётся гибким окном (утро, день, вечер), точное время только на платных; уведомление приходит на устройство или по почте. Список задач лежит в разделе Scheduled, там же задачу можно изменить, приостановить или удалить; о создании задачи ChatGPT сообщает в разговоре.
+   Насколько верить: **B** — справки компаний. О случае, когда модель написала «напомню», но задачу не создала, справка ничего не говорит. Страницы OpenAI расходятся: справка и страница цен. Про Claude, Gemini и Copilot смотри <a href={pageUrl('ru', 'reference/services')}>справочную страницу</a>.
    Ссылка (на английском): [OpenAI: Scheduled tasks in ChatGPT](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt).
 
 4. **Справки о подтверждениях, переключателях и запретах в агентах.**
    Что подтверждают: у агентов Anthropic есть режимы «подтверждать вручную», «автоматически» и «без подтверждений», у облачного браузера ChatGPT — три варианта доступа к новым сайтам; Google, OpenAI, Anthropic и Microsoft описывают подтверждения перед важными действиями (сообщения, удаление, формы; оплата — у Microsoft, у облачного браузера OpenAI, у задач Gemini и в блоге Google о Chrome, где сказано «try to pause»); у Claude in Chrome часть действий, в том числе покупки, запрещена и не подтверждается; формулировки Google и OpenAI — «рассчитан спрашивать», а не «всегда спросит», Microsoft пишет, что спросит одобрения, Anthropic — что нужно явное разрешение.
    Насколько верить: **B** — как описано компаниями на дату проверки. Ступени у компаний не совпадают с моими тремя: «автоматический» режим у Anthropic не значит «без спроса». Правила меняются: в 2025 году Anthropic писала о подтверждении покупок, нынешняя справка их запрещает, а блог августа 2026 года снова пишет о подтверждении. Кто проверяет подтверждение, программа или модель, для чат-сервисов не описано.
-   Ссылки (на английском): [Claude in Chrome: режимы и запреты](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide), [Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), [ChatGPT: облачный браузер](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt), [Gemini: задачи](https://support.google.com/gemini/answer/16596215), [Google: защита агента в Chrome](https://blog.google/security/architecting-security-for-agentic/), [Microsoft: Copilot Tasks](https://support.microsoft.com/en-us/microsoft-copilot/using-copilot-tasks), [Anthropic: Cowork в Chrome, август 2026](https://claude.com/blog/cowork-chrome-side-panel).
+   Ссылки (на английском): [Claude in Chrome: режимы и запреты](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide), [Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), [ChatGPT: облачный браузер](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt), [Gemini: задачи](https://support.google.com/gemini/answer/17094507), [Google: защита агента в Chrome](https://blog.google/security/architecting-security-for-agentic/), [Microsoft: Copilot Tasks](https://support.microsoft.com/en-us/microsoft-copilot/using-copilot-tasks), [Anthropic: Cowork в Chrome, август 2026](https://claude.com/blog/cowork-chrome-side-panel).
 
 5. **Ошибки агентов, которые перечисляют сами компании, и предупреждение о чужом тексте.**
    Что подтверждают: Google перечисляет среди ошибок своего агента «Confirming a task is done when it's not or could have done more», нажатую не ту кнопку и покупку без разрешения; Microsoft пишет, что агенты «occasionally may hallucinate»; Google, Anthropic, OpenAI и Microsoft предупреждают, что спрятанный в странице или письме текст может заставить агента сделать не то; Anthropic, OpenAI и Google пишут, что защита не гарантирована; Microsoft пишет, что системы надо строить в расчёте на то, что часть атак удастся («Design systems with the expectation that some attacks will succeed»).
    Насколько верить: **B** — признание самих компаний, без частоты. Слова Microsoft взяты со страницы для организаций, которые строят свои системы, а не из справки Copilot.
-   Ссылки (на английском): [Google: auto browse в Chrome](https://support.google.com/chrome/answer/16821166), [Google: задачи Gemini](https://support.google.com/gemini/answer/16596215), [Microsoft: Browse with Copilot](https://support.microsoft.com/en-us/Microsoft-Copilot/browse-with-copilot), [Anthropic: Claude in Chrome и безопасность](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely), [Microsoft: защита от внедрения инструкций](https://learn.microsoft.com/en-gb/security/zero-trust/sfi/defend-indirect-prompt-injection), [OpenAI: внедрение инструкций](https://openai.com/index/prompt-injections/).
+   Ссылки (на английском): [Google: auto browse в Chrome](https://support.google.com/chrome/answer/16821166), [Microsoft: Browse with Copilot](https://support.microsoft.com/en-us/Microsoft-Copilot/browse-with-copilot), [Anthropic: Claude in Chrome и безопасность](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely), [Microsoft: защита от внедрения инструкций](https://learn.microsoft.com/en-gb/security/zero-trust/sfi/defend-indirect-prompt-injection), [OpenAI: внедрение инструкций](https://openai.com/index/prompt-injections/).
 
 6. **Советы компаний начинать с простого решения.**
    Что подтверждают: Anthropic советует искать самое простое решение и усложнять только при необходимости; заранее заданные шаги дают предсказуемость, агент нужен, где важна гибкость. OpenAI: если задача не требует сложных решений, может хватить обычного решения с заранее заданными правилами.

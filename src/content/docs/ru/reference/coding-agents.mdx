@@ -1,0 +1,380 @@
+---
+title: "Claude Code и Codex: справка на дату"
+description: Как называются режимы и кнопки Claude Code и Codex на 30 ноября 2026 года, где открываются эти программы, что нужно для доступа, когда они спрашивают разрешение, чем держится граница папки и что с твоими данными. С датой и ссылкой на страницу компании у каждого пункта.
+track: reference
+lastVerified: 2026-11-30
+status: published
+sidebar:
+  order: 5
+---
+
+import Evidence from '../../../../components/Evidence.astro';
+import { pageUrl } from '../../../../i18n/ui';
+import Sources from '../../../../components/Sources.astro';
+
+:::caution[Справка на 30 ноября 2026 года]
+Здесь только то, что я сверил по страницам компаний на эту дату. Подписи кнопок, названия режимов и планов меняются чаще, чем я успеваю их перепроверять. Читай их как «так было написано», а не «так будет у тебя». Слова в кавычках по-английски — подписи со страниц компаний; в твоём интерфейсе они могут быть переведены.
+
+Я ничего из этого не запускал: каждая строка — «так написано в документации», а не «так у меня получилось». Длинные страницы документации я местами читал выборочно, поэтому «не нашёл» значит «не нашёл на прочитанных страницах», а не «этого нет».
+
+Всё ниже — то, что компании пишут о себе. Независимых проверок я для этой страницы не искал.
+:::
+
+Это дополнение к урокам практики. В уроках я объясняю принципы без названий кнопок, а здесь собрано то, что меняется быстрее принципов. Начни с <a href={pageUrl('ru', 'practice/02-working-folder')}>урока о рабочей папке</a>: там объяснено, зачем нужны учебная папка и её копия. Читать страницу подряд не нужно: найди свою программу и нужный раздел.
+
+## Как пользоваться этой страницей
+
+Здесь две программы: Claude Code от компании Anthropic и Codex от компании OpenAI. В гайде их называют агентами для программирования: это AI-агенты, которые работают с файлами в рабочей папке и могут выполнять команды на твоём компьютере. Сделаны они для кода, но открыть в них можно и папку с обычными текстами. Называю я их в алфавитном порядке, это не рейтинг. Измерений, кто из них лучше, я здесь не привожу, победителя нет.
+
+В каждом разделе сначала Claude Code, потом Codex. Под заголовком стоит дата сверки, у каждого пункта — ссылка на страницу компании.
+
+Слова, которые могут быть незнакомы:
+
+- **Терминал** — окно, где компьютеру дают команды текстом, а не мышкой. Обе программы можно открыть и в обычном приложении.
+- **Рабочая папка** — папка, которую ты открыл в агенте: с неё он начинает работу. Это не стена: что удерживает его внутри, зависит от программы.
+- **Ограждение** (sandbox) — техническое ограничение, которое не даёт командам агента выйти за разрешённые пределы, например за рабочую папку, что бы ни решила модель. Есть не в каждой программе и не на каждой системе. Файлы внутри этих пределов оно не бережёт.
+- **Правило** — запись о том, что делать с конкретным действием: разрешить без вопроса, спросить или запретить.
+- **Git** — программа, которая хранит всю историю изменений проекта: видно, что менялось, и можно вернуться к прежней версии. Папку под её присмотром называют репозиторием.
+- **Сессия** — один непрерывный разговор с агентом. Новая сессия прошлого разговора не помнит.
+- **Команды вида `/plan` и `/rewind`** набирают в поле, куда пишешь задачу.
+
+В таблице слева — как это названо в уроках, справа — как называется сегодня в каждой программе.
+
+| В уроке сказано | Claude Code | Codex |
+|---|---|---|
+| переключатель, когда агент спрашивает | выбор режима: «Manual», «Accept edits», «Plan», «Auto» | выбор режима: «Ask for approval», «Approve for me», «Full access» |
+| кнопка, которой открывают папку | «Open folder…» | команда «Open folder (Codex and Work only)», Ctrl+O, на Mac ⌘+O; надпись на кнопке может быть другой |
+| режим планирования | «Plan» | команда `/plan` |
+| просмотр изменений | отметка вида `+12 -1`, по нажатию — список изменений | панель «Review» |
+| возврат к прежнему состоянию | `/rewind` в терминале; в приложении не нашёл | отмена в панели «Review» (нужен Git); возврат к сообщению не нашёл |
+| файл инструкций проекта | `CLAUDE.md` | `AGENTS.md` |
+| сжатие длинного разговора | `/compact`, само тоже | `/compact`, само тоже |
+
+Где один и тот же режим назван по-разному, сказано в разделе «Когда агент спрашивает», подраздел «Одно и то же, разные имена».
+
+## Где это открывается
+
+*Сверено 30 ноября 2026 года.*
+
+### Claude Code
+
+- **Четыре формы:** терминал, редактор кода (программа, в которой пишут тексты программ, например VS Code), приложение для компьютера и браузер. Движок один: «Each surface connects to the same underlying Claude Code engine». Набор форм меняется. ([обзор](https://code.claude.com/docs/en/overview.md))
+- **Приложение** есть для macOS 13 и новее, Windows 10 и новее; для Linux оно в бета-версии, на Ubuntu 22.04 и новее или Debian 12 и новее. У терминальной версии требования другие, их смотри на странице установки. ([установка приложения](https://support.claude.com/en/articles/10065433-install-claude-desktop), [приложение для Linux](https://code.claude.com/docs/en/desktop-linux.md), [установка Claude Code](https://code.claude.com/docs/en/setup.md))
+- **Вкладка «Code» в приложении.** Работа с папкой идёт на ней. Терминал не нужен и ничего отдельно ставить не надо, ни вспомогательную программу Node.js, ни терминальную версию («CLI»): «you don't need to install Node.js or the CLI to use the Code tab». ([быстрый старт приложения](https://code.claude.com/docs/en/desktop-quickstart.md))
+- **Браузер и облако.** Агент работает на сервере компании с проектами на GitHub (сайт, где хранят проекты вместе с историей изменений), а не с папкой на твоём компьютере. Нужен платный план. Для упражнений с учебной папкой эта форма не подходит. ([веб-версия](https://code.claude.com/docs/en/web-quickstart.md))
+- **Не только код.** Claude Code можно открыть в папке с заметками или текстами: «Claude Code works in any directory». ([типовые сценарии](https://code.claude.com/docs/en/common-workflows.md))
+
+### Codex
+
+- **Четыре формы:** приложение ChatGPT для компьютера (macOS, Windows, Linux), терминал («Codex CLI»), редактор кода и облако («Codex web»). ([справка OpenAI о планах](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan), [быстрый старт](https://learn.chatgpt.com/docs/quickstart))
+- **Codex в приложении ChatGPT** выбирают в выпадающем списке, где стоят «ChatGPT» и «Codex»; «Chat» и «Work» — отдельный переключатель внутри ChatGPT. ([быстрый старт](https://learn.chatgpt.com/docs/quickstart))
+- **Облачный Codex** работает в среде на сервере. Если доступна среда по умолчанию, начать можно и без репозитория: «If the default environment is available, you can start without choosing a repository». Файлы с компьютера сами туда не переносятся: «aren't automatically transferred». ([облачные среды](https://learn.chatgpt.com/docs/environments/cloud-environments), [режимы](https://learn.chatgpt.com/docs/environments/modes)) Отдельно: проект ChatGPT, не локальный, прямого доступа к папке на компьютере не даёт. ([проекты](https://learn.chatgpt.com/docs/projects))
+- **«Проект»** у Codex шире папки: так называют и группу связанных чатов, у которой папки может не быть. Поэтому в уроках я пишу «открой папку». ([проекты](https://learn.chatgpt.com/docs/projects))
+
+<Evidence level="B" />
+
+Что приложение проще терминала — моё мнение, документация этого не говорит.
+
+## Доступ и деньги
+
+*Сверено 30 ноября 2026 года. Сумм здесь нет, как и на странице об AI-сервисах: цены меняются, смотри их на страницах планов.*
+
+### Claude Code
+
+- **Бесплатного плана с Claude Code нет.** Вкладка «Code» требует платного плана: Pro, Max, Ultra, Team или Enterprise. Без него приложение предложит подписаться: «you need to subscribe to a paid plan first». В таблице цен у бесплатного плана в строке Claude Code стоит «No». ([быстрый старт приложения](https://code.claude.com/docs/en/desktop-quickstart.md), [цены](https://claude.com/pricing))
+- **Терминальную версию** можно оплачивать и без подписки, по расходу (платишь за использование), через аккаунт Claude Console. Для упражнений гайда это не нужно. ([установка Claude Code](https://code.claude.com/docs/en/setup.md))
+- **Неделя по приглашению.** Справка к команде `/passes` пишет: «Share a free week of Claude Code with friends. Only visible if your account is eligible». Условий (нужна ли карта, в каких странах) я не нашёл. Это не бесплатный план, на неё не рассчитывай. ([команды](https://code.claude.com/docs/en/commands.md))
+- Цены: [claude.com/pricing](https://claude.com/pricing).
+
+### Codex
+
+Страницы OpenAI о том, есть ли Codex на бесплатных планах Free и Go, расходятся. Вот все пять, которые я нашёл:
+
+1. Справка о Codex в плане ChatGPT: «Codex is included across ChatGPT plans, including Free and Go». ([справка](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan))
+2. Страница цен в документации: для бесплатных планов — приложение для компьютера, «subject to rollout», то есть с постепенным открытием. ([цены в документации](https://learn.chatgpt.com/docs/pricing))
+3. Страница цен ChatGPT: «Limited Codex access». ([chatgpt.com/pricing](https://chatgpt.com/pricing))
+4. Описание Codex на GitHub: «as part of your Plus, Pro, Business, Edu, or Enterprise plan». Free и Go там не названы. ([репозиторий](https://github.com/openai/codex))
+5. Справка о расходе: Work и Codex входят в планы Plus и Pro и в места Business Standard и Premium. Free и Go там тоже нет. ([расход Work и Codex](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex))
+
+Какая страница права, я не выяснил. Доступно ли в Free и Go что-то, кроме приложения для компьютера, — терминал или редактор кода, — не подтверждено. Облачный Codex в Free и Go не входит: «It is not included with Free or Go». ([справка](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan))
+
+Цены: [chatgpt.com/pricing](https://chatgpt.com/pricing) и [цены в документации](https://learn.chatgpt.com/docs/pricing).
+
+<Evidence level="B" />
+
+Поэтому на Codex в бесплатном плане я не рассчитываю и тебе не советую. Хочешь проверить — открой приложение и посмотри, есть ли в нём Codex. Ради уроков ничего покупать не нужно.
+
+## Лимиты
+
+*Сверено 30 ноября 2026 года. Чисел здесь нет: у OpenAI есть только оценки для Plus («not fixed message limits»), для Free, Go и планов Claude я чисел не нашёл.*
+
+- **Claude Code.** У Pro и Max — пятичасовой лимит и недельный: «Pro and Max plans have a five-hour session limit and a weekly limit». У подтверждённых аккаунтов Ultra пятичасового лимита нет, недельный есть. У Max и Ultra отдельный недельный лимит для модели Fable. Лимиты общие с обычным чатом: «These limits are shared across Claude and Claude Code». Справка обновлена 30 октября 2026 года. ([лимиты Claude Code](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan))
+- **Claude, расход.** Многошаговая работа тратит больше, чем короткий вопрос («use more of your usage»). ([советы по лимитам](https://support.claude.com/en/articles/9797557-usage-limit-best-practices), [статья о Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork))
+- **Codex.** У Work и Codex общий запас: «Work and Codex share the usage allowance included with your plan». Расход зависит от модели, задачи и настроек; в зависимости от плана могут действовать окна в пять часов и в неделю; у Pro пятичасового сейчас нет. Free и Go в справке о расходе не названы (см. выше). ([расход Work и Codex](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex), [цены](https://learn.chatgpt.com/docs/pricing))
+
+<Evidence level="B" />
+
+Лимит — это не «сколько сообщений», а «сколько работы»: чем длиннее и самостоятельнее задача, тем быстрее он расходуется. Это следует из устройства агента (<a href={pageUrl('ru', 'basics/12-permissions-safety-costs')}>урок о разрешениях и деньгах</a>), а не из чисел на этих страницах.
+
+## Первый запуск по шагам
+
+*Сверено 30 ноября 2026 года. Как выглядит экран, у тебя может отличаться: подписи и расположение элементов меняются.*
+
+### Claude Code в приложении
+
+1. Установи приложение Claude и войди в аккаунт с платным планом.
+2. Открой вкладку «Code».
+3. Под полем ввода в группе «Local» выбери верхний пункт: это работа с папкой на твоём компьютере. В версиях приложения до 2.37337.0 эти элементы стоят над полем ввода.
+4. Нажми «Open folder…» и выбери папку.
+5. Выбери модель и режим. До первого сообщения посмотри на переключатель режима: выбор запоминается для папки.
+6. Напиши задачу.
+
+([быстрый старт приложения](https://code.claude.com/docs/en/desktop-quickstart.md), [приложение: подробно](https://code.claude.com/docs/en/desktop.md))
+
+**Git** для обычной локальной работы в приложении не нужен. Он нужен для отдельных копий проекта («worktree»). Старые версии приложения на Windows (до 1.49585.0) просили Git перед любой локальной сессией. ([приложение: подробно](https://code.claude.com/docs/en/desktop.md))
+
+### Codex в приложении ChatGPT
+
+1. Установи приложение ChatGPT для компьютера.
+2. Войди в аккаунт ChatGPT.
+3. В выпадающем списке приложения выбери «Codex».
+4. Открой папку «Тренировка». На странице команд есть «Open folder (Codex and Work only)»: Ctrl+O, на Mac ⌘+O. Как подписана кнопка на экране, страница не показывает, ищи по смыслу. «ChatGPT can read and modify files in the folder you choose».
+5. Проверь, что работа идёт на этом компьютере, а не в облаке. Место выбирают в «Work in»: «This computer» (этот компьютер) или «Cloud» (облако).
+6. Посмотри на переключатель разрешений под полем ввода. На Windows страница советует до первого сообщения выбрать «Ask for approval».
+7. Напиши задачу.
+
+На Windows над полем ввода может появиться запрос «Set up Agent sandbox to continue» с кнопкой «Set up». Для одного из вариантов настройки страница пишет «Requires administrator-approved setup», то есть может понадобиться подтверждение администратора; называет она этот вариант прежним.
+
+([быстрый старт](https://learn.chatgpt.com/docs/quickstart), [команды приложения](https://learn.chatgpt.com/docs/reference/commands), [Codex на Windows](https://learn.chatgpt.com/docs/windows/windows-app), [ограждение на Windows](https://learn.chatgpt.com/docs/windows/windows-sandbox), [режимы Codex](https://learn.chatgpt.com/docs/environments/modes), [режимы разрешений](https://learn.chatgpt.com/docs/permission-modes))
+
+**Git на Windows** для Codex не обязателен, но без него часть функций недоступна: «the app can't use some features». В их числе панель «Review», в которой смотрят и отменяют изменения. ([Codex на Windows](https://learn.chatgpt.com/docs/windows/windows-app), [проверка изменений](https://learn.chatgpt.com/docs/code-review))
+
+<Evidence level="B" />
+
+## Когда агент спрашивает
+
+*Сверено 30 ноября 2026 года.*
+
+### Режимы по смыслу
+
+| По смыслу | Claude Code | Codex |
+|---|---|---|
+| самый осторожный в меню приложения | «Manual»: спрашивает перед правками и командами | «Ask for approval», но это не «спрашивать всё» (ниже) |
+| сам правит файлы в папке | «Accept edits» | «Ask for approval»: судя по описанию, правит внутри папки сам |
+| только план | «Plan» | команда `/plan` |
+| спрашивает редко | «Auto»: действия проверяет отдельная модель | «Approve for me»: запросы смотрит «automatic review», граница та же |
+| почти без вопросов | «Bypass permissions», включается отдельно | «Full access» |
+
+Состав меню зависит от версии и настроек: у Codex бывают ещё свои профили.
+
+([Claude Code: приложение](https://code.claude.com/docs/en/desktop.md), [режимы разрешений](https://code.claude.com/docs/en/permission-modes.md), [Codex: ограждение и режимы](https://learn.chatgpt.com/docs/sandboxing))
+
+### Что значит «спрашивает»
+
+- **Claude Code, «Accept edits».** Без вопроса разрешает не только правки, но и удаление, перемещение и копирование внутри рабочей папки: в списке команд `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed`. Если включён инструмент PowerShell (терминал Windows), то и `Remove-Item`. Удаление самой рабочей папки и защищённые пути он спрашивает. ([безопасность](https://code.claude.com/docs/en/security.md), [режимы разрешений](https://code.claude.com/docs/en/permission-modes.md))
+- **Codex, «Ask for approval».** Внутри папки Codex читает файлы, правит их и запускает обычные команды сам; спрашивает, когда нужно выйти за папку или в сеть: «Codex asks for approval to edit files outside the workspace». Кнопка описана так: «Always ask to edit external files and use the internet». Что внутри папки всё идёт без вопроса, сказано о пресете «Auto»; что это один режим — мой вывод. Спросит ли Codex перед удалением внутри папки, я не нашёл. ([согласия и безопасность](https://learn.chatgpt.com/docs/agent-approvals-security), [ограждение](https://learn.chatgpt.com/docs/sandboxing), [режимы](https://learn.chatgpt.com/docs/permission-modes))
+- **Совет OpenAI** для большинства задач — начинать с «Ask for approval»: «For most work, start with Ask for approval». Измерений компания не приводит. ([режимы](https://learn.chatgpt.com/docs/permission-modes))
+
+### С чего начинается работа
+
+- **Claude Code в терминале и в редакторе VS Code** новые сессии по умолчанию начинает в режиме «Auto», то есть без вопроса на большинство действий. С версии 2.1.283 — на всех планах, раньше на Pro, Max, Ultra и Team; если «Auto» недоступен — «Manual». Настройка по умолчанию или ключ запуска это меняют. ([режимы разрешений](https://code.claude.com/docs/en/permission-modes.md))
+- **Claude Code в приложении:** начальный режим в документации не назван. Посмотри на переключатель до первого сообщения. Выбор запоминается для папки, но новая сессия может начаться и с режима из общих настроек; «Plan» действует только на текущую сессию. ([приложение: подробно](https://code.claude.com/docs/en/desktop.md))
+- **Доверие папке.** При первом открытии незнакомой папки терминальная версия и редактор спрашивают, доверяешь ли ты ей. Это не разрешение на действия. Для приложения такого вопроса я не нашёл. ([безопасность](https://code.claude.com/docs/en/security.md), [разрешения](https://code.claude.com/docs/en/permissions.md))
+- **Codex.** С какого режима начинает приложение, страницы не называют. Папка без Git может открыться «только для чтения» («read-only»): страницы рекомендуют такое положение для папок без Git. Относится ли это к приложению, прямо не сказано, и две страницы описывают «только чтение» по-разному. Поэтому «может», а не «откроется». ([согласия и безопасность](https://learn.chatgpt.com/docs/agent-approvals-security), [ограждение](https://learn.chatgpt.com/docs/sandboxing))
+
+### Одно и то же, разные имена
+
+- **У Claude Code** в настройках и в части страниц режимы встречаются под служебными именами: `default` — это «Manual», дальше `acceptEdits`, `plan`, `auto`, `bypassPermissions`. Шестой режим, `dontAsk`, в приложении не предлагается. ([приложение: сравнение форм](https://code.claude.com/docs/en/desktop.md))
+- **У Codex** на страницах про ограждение те же вещи названы «workspace-write» (запись в рабочей папке), «read-only» («только чтение») и «danger-full-access» (полный доступ). «Full access» в меню — это `danger-full-access` вместе с `approval_policy = "never"`, то есть без вопросов. ([ограждение](https://learn.chatgpt.com/docs/sandboxing))
+- **Слово «Auto»** у двух программ значит разное: у Claude Code это режим, где действия проверяет отдельная модель; у Codex так называется пресет «workspace write» с вопросами по запросу.
+
+### Полный доступ
+
+- **Claude Code, «Bypass permissions».** Anthropic советует его только в изолированной среде: в контейнере или виртуальной машине, то есть в программе, которая изображает отдельный компьютер. Защиты от внедрения чужих инструкций (когда в прочитанном тексте спрятаны указания) в нём нет: «offers no protection against prompt injection or unintended actions». Работает он без вопросов, кроме действий, которые не одобряет автоматически ни один режим. В приложении он появляется в списке режимов после того, как его включили настройкой на Pro, Max и Ultra. ([режимы разрешений](https://code.claude.com/docs/en/permission-modes.md))
+- **Codex, «Full access».** Снимает и ограждение, и вопросы. OpenAI предупреждает, что тогда возможны непреднамеренные разрушительные действия: «might perform unintentional destructive actions that can lead to data loss». Приложение, запущенное от администратора, передаёт эти права агенту. ([ограждение](https://learn.chatgpt.com/docs/sandboxing), [Codex на Windows](https://learn.chatgpt.com/docs/windows/windows-app))
+
+В гайде полный доступ не включается ни в одном упражнении.
+
+<Evidence level="B" />
+
+## Граница папки и Windows
+
+*Сверено 30 ноября 2026 года. Сначала что описано, потом мой вывод.*
+
+### Claude Code: граница — это вопрос
+
+- **«Manual».** Перед чтением или записью файлов вне папки запуска и её подпапок он спрашивает. Но граница держится только на этом вопросе: «The boundary is a permission prompt, so a Bash command you approve can still write anywhere your user account can». Одобренная тобой команда может писать везде, куда можешь писать ты сам. ([безопасность](https://code.claude.com/docs/en/security.md))
+- **«Auto».** Чтение файлов вне папки по умолчанию идёт без вопроса, кроме чтения по сети. Разового вопроса, который показывает терминал, в приложении нет: чтение просто выполняется. Есть отдельная настройка, которая такое чтение запрещает; для начала она не нужна. ([режимы разрешений](https://code.claude.com/docs/en/permission-modes.md))
+- **Добавленные папки.** К рабочей папке можно добавить ещё. Файлы в них читаются без вопроса, как в основной. ([разрешения](https://code.claude.com/docs/en/permissions.md))
+- **Ограждение.** У Claude Code оно по умолчанию выключено: «The sandbox is off by default». Оно касается только команд: файловые инструменты, подключённые сервисы и хуки (действия, которые программа выполняет по событию, а не по решению модели) работают вне его. На обычной Windows команды идут без ограждения («On native Windows, Claude Code runs commands unsandboxed»); ограждение описано для macOS, Linux и WSL 2 (Linux внутри Windows). Если оно включено, чтение по умолчанию разрешено почти всему компьютеру, кроме запрещённых папок. ([ограждение](https://code.claude.com/docs/en/sandboxing.md), [установка Claude Code](https://code.claude.com/docs/en/setup.md))
+
+### Codex: запись держит система
+
+- **Ограждение включено по умолчанию:** «The default permissions mode applies sandboxing automatically». Записать за пределы рабочей папки Codex в режиме «Ask for approval» может только с твоего согласия; в «Approve for me» запрос рассматривает автоматическая проверка, а «Full access» границу снимает. Рабочая область — текущая папка и временные папки системы. ([ограждение](https://learn.chatgpt.com/docs/sandboxing), [проекты](https://learn.chatgpt.com/docs/projects))
+- **Чтение вне папки.** Что с чтением вне папки по умолчанию, на прочитанных страницах прямо не сказано; правила чтения можно настроить. Угадывать я не буду. ([разрешения](https://learn.chatgpt.com/docs/permissions))
+- **На обычной Windows** у Codex есть своё ограждение: «The Windows sandbox enforces the active filesystem and network permissions for commands and their child processes». ([ограждение на Windows](https://learn.chatgpt.com/docs/windows/windows-sandbox))
+- **Несколько папок.** Если к проекту присоединено несколько, чат читает и меняет файлы во всех: «ChatGPT can read and change files in every attached folder». ([проекты](https://learn.chatgpt.com/docs/projects))
+
+<Evidence level="B" />
+
+### Мой вывод
+
+Я думаю так: папка — место, с которого агент начинает, а не сейф. У Claude Code выход за неё держится на твоём ответе, у Codex запись держит система, пока она включена. Какая защита надёжнее, я не знаю: измерений не искал и не сравниваю. Это мой вывод, а не слова компаний. «Агент видит и меняет только эту папку» я не пишу ни про одну из программ.
+
+## Правила для отдельных действий
+
+*Сверено 30 ноября 2026 года.*
+
+### Claude Code
+
+- **Порядок.** Правила проверяются так: сначала запрещающие, потом «спросить», потом разрешающие: «Rules are evaluated in order: deny, then ask, then allow». ([разрешения](https://code.claude.com/docs/en/permissions.md))
+- **Проверяет программа, а не модель.** «Permission rules are enforced by Claude Code, not by the model». Слова в твоём задании или в файле инструкций правил не меняют. ([разрешения](https://code.claude.com/docs/en/permissions.md))
+- **Но правило не граница вокруг программы.** Правило для команды охватывает то, как эту команду обычно записывает Claude, и «isn't a security boundary around the program». Запрет на `rm` не останавливает ту же программу, записанную иначе. Надёжнее держит ограждение системы, но на обычной Windows его нет (раздел выше). ([разрешения](https://code.claude.com/docs/en/permissions.md))
+- **На какой срок запоминается «больше не спрашивать».** Для команды — насовсем, для этой команды в этом проекте («Permanently per repository and command»); для правки файлов — до конца сессии («Until session end»). Одинаковые на вид ответы значат разный срок. Подписи кнопок в запросе в документации я не нашёл, поэтому смотри на сам запрос. ([разрешения](https://code.claude.com/docs/en/permissions.md))
+- **Где задаются.** Список правил открывает команда `/permissions`. В приложении она недоступна («isn't available in this environment»): правила пишут в файле настроек. Но другая страница документации говорит о ней так, будто в приложении она есть, только без некоторых вкладок. Страницы расходятся, поэтому я ничего не обещаю. ([приложение: подробно](https://code.claude.com/docs/en/desktop.md), [настройка Auto](https://code.claude.com/docs/en/auto-mode-config.md))
+
+### Codex
+
+- **Правила есть**, с вариантами «allow» (разрешить), «prompt» (спросить) и «forbidden» (запретить). Но они касаются команд вне ограждения: «Use rules to control which commands Codex can run outside the sandbox». На действия внутри ограждения они не рассчитаны.
+- **Они экспериментальные:** «Rules are experimental and may change». Не считай их точным аналогом правил Claude Code. ([правила](https://learn.chatgpt.com/docs/agent-configuration/rules))
+
+<Evidence level="B" />
+
+## План, просмотр, возврат
+
+*Сверено 30 ноября 2026 года.*
+
+### План до правок
+
+- **Claude Code, «Plan».** Агент читает файлы и предлагает план, а правок не делает, пока ты не одобришь: «Claude reads files and proposes a plan but makes no edits until you approve». Команды для разведки он запускать может. Исключение: в терминале с доступным режимом «Bypass permissions» правки не блокируются. Когда одобряешь план в терминале, есть варианты «Yes, and use auto mode», «Yes, manually approve edits» и «No, keep planning»; в приложении эти подписи я не проверял. ([типовые сценарии](https://code.claude.com/docs/en/common-workflows.md), [режимы разрешений](https://code.claude.com/docs/en/permission-modes.md))
+- **Изменение версии 2.1.332 (25 ноября):** в приложении и VS Code «Plan», начатый из «Manual» или «Accept edits», теперь просит одобрения вместо отказа, когда проверка режима «Auto» не может оценить команду. ([список изменений](https://code.claude.com/docs/en/changelog.md))
+- **Codex, `/plan`.** Работает в приложении, терминале и редакторе. «Plan mode lets Codex gather context, ask clarifying questions, and build a stronger plan before implementation». Технически ли заблокированы правки, страницы не говорят. ([команды](https://learn.chatgpt.com/docs/developer-commands), [справочник команд](https://learn.chatgpt.com/docs/reference/slash-commands), [советы по работе](https://learn.chatgpt.com/guides/best-practices))
+
+### Просмотр изменений
+
+- **Claude Code в приложении.** После правок в режимах «Auto» и «Accept edits» появляется отметка вида `+12 -1`; по нажатию видны изменения по файлам, а к строке можно оставить замечание. В режиме «Manual» изменение видно до применения, есть кнопки принять и отклонить. Работает ли просмотр в папке без Git, не сказано. ([быстрый старт приложения](https://code.claude.com/docs/en/desktop-quickstart.md))
+- **Codex, панель «Review».** Она требует папки под Git: «The review pane requires a project inside a Git repository»; если Git нет, приложение предложит создать репозиторий. Отменять можно всё сразу («Revert all»), по файлу и по куску. Панель показывает все изменения в папке, а не только сделанные Codex. ([проверка изменений](https://learn.chatgpt.com/docs/code-review))
+
+### Возврат
+
+- **Claude Code сам сохраняет состояние файлов**, которые правит своими инструментами. Сохранённое состояние называется контрольной точкой («checkpoint»): её создаёт каждое твоё сообщение, с которого начинается работа. В терминале вернуться можно командой `/rewind` (она же `/undo`) или двойным нажатием Esc при пустом поле ввода; в редакторе VS Code — кнопкой, которая появляется у сообщения. **В приложении, на вкладке «Code», возврата я не нашёл.** ([контрольные точки](https://code.claude.com/docs/en/checkpointing.md), [VS Code](https://code.claude.com/docs/en/vs-code.md))
+- **Возврат возвращает не всё.** Файл, который меняла только команда, не отслеживается и остаётся как есть. Большая часть правок субагентов (помощников, которых запускает агент) тоже не возвращается. Хранятся 100 последних точек, по умолчанию около 30 дней. Возврат может стереть и твои собственные правки этих файлов. Anthropic советует перед возвратом сохранить копию («Commit or copy the file yourself before you restore») и пишет, что точки не заменяют контроль версий. ([контрольные точки](https://code.claude.com/docs/en/checkpointing.md))
+- **В версии 2.1.331 (23 ноября)** исправлена ошибка: возврат удалял файлы после неудачного восстановления («Fixed a rewind deleting files after a restore had failed»). ([список изменений](https://code.claude.com/docs/en/changelog.md))
+- **Codex.** Встроенного «вернуть файлы к такому-то сообщению» в документации я не нашёл: в списках команд приложения, терминала и редактора нет `/undo` и `/rewind`. В терминале двойное нажатие Esc возвращает к прошлому сообщению и создаёт новую ветку разговора, то есть меняет разговор, а не файлы. Запрос пользователей на `/rewind` открыт на GitHub; это не документация. ([команды](https://learn.chatgpt.com/docs/developer-commands), [запрос на GitHub](https://github.com/openai/codex/issues/11626))
+
+<Evidence level="B" />
+
+Прямого совета «скопируй папку перед работой агента» ни у Anthropic, ни у OpenAI я не нашёл. Ближе всего: OpenAI советует держать чистое состояние Git перед поручением и сохранять изменения часто; Anthropic — сохранить версию в Git или копию файла перед возвратом. Копия папки — моё правило, и держится оно на доводах выше. ([согласия и безопасность](https://learn.chatgpt.com/docs/agent-approvals-security), [контрольные точки](https://code.claude.com/docs/en/checkpointing.md))
+
+## Память, инструкции, длинный разговор
+
+*Сверено 30 ноября 2026 года.*
+
+| | Claude Code | Codex |
+|---|---|---|
+| файл инструкций | `CLAUDE.md`, а если его нет — `AGENTS.md` | `AGENTS.md` |
+| автоматическая память | включена по умолчанию в локальных сессиях | выключена по умолчанию |
+| сжатие длинного разговора | само; вручную `/compact` | само; вручную `/compact` |
+| начать с чистого листа | `/clear` в терминале; в приложении — новая сессия | новый чат |
+
+Подробнее по строкам.
+
+- **Claude Code, файл инструкций.** Это текстовый файл в папке с правилами проекта. Новая сессия прошлого разговора не помнит, а `CLAUDE.md` из папки читается в начале каждой. Это просьба, а не замок: «there's no guarantee of strict compliance». Короткие и точные правила, по словам Anthropic, выполняются стабильнее; она советует держаться до 200 строк. ([память](https://code.claude.com/docs/en/memory.md))
+- **Claude Code, `AGENTS.md`.** Читается с версии 2.1.277, и только если `CLAUDE.md` нет ни в рабочей папке, ни выше. В части сессий недоступен. Что одна папка подойдёт обеим программам, я вывожу из этих описаний, но сам не запускал. ([память](https://code.claude.com/docs/en/memory.md))
+- **Claude Code, память.** Автоматическая память лежит на компьютере обычными текстовыми файлами, их можно прочитать и удалить. Что запомнить, решает модель; память привязана к проекту и к одному компьютеру. ([память](https://code.claude.com/docs/en/memory.md))
+- **Claude Code, сжатие.** Длинная сессия сжимается сама, разговор заменяется выжимкой, а ранние указания могут пропасть («detailed instructions from early in the conversation may be lost»). `CLAUDE.md` из корня папки после сжатия перечитывается. Новая сессия — `/clear`. В приложении `/compact` есть. ([как работает](https://code.claude.com/docs/en/how-claude-code-works.md), [окно контекста](https://code.claude.com/docs/en/context-window.md), [память](https://code.claude.com/docs/en/memory.md))
+- **Codex, `AGENTS.md`.** Читается до начала работы; общий размер всех прочитанных файлов инструкций по умолчанию ограничен 32 КиБ. Без репозитория проверяется только текущая папка; ещё читается файл из домашней папки Codex. Если инструкции выглядят устаревшими, страница советует перезапустить Codex в нужной папке. Выполняются ли они всегда, страница не обсуждает. ([файл инструкций](https://learn.chatgpt.com/docs/agent-configuration/agents-md))
+- **Codex, память.** Локальная память выключена по умолчанию («Local Codex memories are off by default»), хранится на компьютере и отделена от памяти ChatGPT. Включается в приложении: Settings → Personalization → «Enable Codex memories»; страница цен пишет «limited to only specific regions». Обязательные правила OpenAI советует держать в `AGENTS.md`. ([память](https://learn.chatgpt.com/docs/customization/memories), [цены](https://learn.chatgpt.com/docs/pricing))
+- **Codex, сжатие.** Длинные чаты Codex сжимает сам: «Codex also compacts chats automatically». Что при этом теряется, страница не говорит. ([советы по работе](https://learn.chatgpt.com/guides/best-practices))
+
+<Evidence level="B" />
+
+## Файлы
+
+*Сверено 30 ноября 2026 года.*
+
+- **Claude Code.** Видит картинки PNG, JPEG, GIF и WebP. Короткие PDF читает целиком, а для PDF длиннее десяти страниц читает по частям, до двадцати страниц за раз, и ему нужна отдельная программа для разбора страниц (её ставят отдельно); без неё чтение по страницам не удаётся. ([инструменты](https://code.claude.com/docs/en/tools-reference.md))
+- **Claude Code и таблицы.** Некоторые форматы, например `.xlsx`, он напрямую не читает: пробует обойтись навыком, командой или скриптом. ([инструменты](https://code.claude.com/docs/en/tools-reference.md))
+- **Старая кодировка.** Кодировка — способ записи букв в файле, современная называется UTF-8. Файл с текстом не латиницей, сохранённый в старой кодировке, Claude Code править откажется и оставит как был. Английский текст это не затрагивает. Как с этим у Codex, я не нашёл. ([инструменты](https://code.claude.com/docs/en/tools-reference.md))
+- **Приложение Claude.** К сообщению можно приложить картинки, PDF и другие файлы кнопкой «+». Приложенный файл — это не разрешение править оригинал на диске. HTML или PDF по щелчку на пути в чате открывается внутри приложения. ([приложение: подробно](https://code.claude.com/docs/en/desktop.md))
+- **Codex.** В терминале принимает обычные форматы картинок, включая PNG и JPEG; для приложения список не назван. Приложение показывает созданные документы, презентации, таблицы и PDF рядом с чатом; HTML может открыть как страницу. В терминале предпросмотра нет. ([просмотр файлов](https://learn.chatgpt.com/docs/artifacts-viewer), [картинки](https://learn.chatgpt.com/docs/image-inputs))
+- **Документы Word (`.docx`).** Ни одна из двух документаций этот формат не называет, и я не пишу ни «читает», ни «не читает». Для `.xlsx` у Codex тоже ничего не названо. Пробуй на копии.
+
+<Evidence level="B" />
+
+## Обучение и хранение
+
+*Сверено 30 ноября 2026 года. Страницы OpenAI об обучении правились в день сверки, поэтому перед тем как на них полагаться, открой их сам.*
+
+Обе компании пишут, что для личного аккаунта действует та же настройка обучения, что и в чате; у Codex есть оговорка, она ниже. Что это за настройка и как она работает, объяснено в <a href={pageUrl('ru', 'basics/03-ai-services-and-data')}>уроке об AI-сервисах и данных</a>. Ниже — только то, что относится к программам.
+
+### Claude Code
+
+- **Та же настройка, что в чате.** Статья в документации: «We will train new models using data from Free, Pro, Max, and Ultra accounts when this setting is on (including when you use Claude Code from these accounts)». В двух статьях центра конфиденциальности Anthropic Ultra не назван (там «such as Claude Free, Pro, Max»). В Claude Code бесплатный план не пускает. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md), [обучение моделей](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training))
+- **В каком положении переключатель по умолчанию**, на прочитанных страницах не сказано. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md))
+- **Где менять.** claude.ai → Settings → Privacy. Название переключателя у самой компании двоится («Help Improve our AI models» и «Model Improvement»), ищи по смыслу. После выключения новые чаты и сессии кода в будущее обучение не идут; уже использованное не отзывается. ([как менять настройки](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings))
+- **Срок хранения** у личных планов: пять лет, если обучение разрешено, и 30 дней, если нет. Исключения описаны на отдельной странице. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md), [сроки хранения](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data))
+- **Рабочие планы и оплата по расходу.** Team, Enterprise и API (подключение для разработчиков): по умолчанию на коде и запросах из Claude Code не обучают, если организация сама не согласилась. К личному плану это не относится. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md))
+- **Отзыв.** `/feedback` отправляет копию разговора вместе с кодом; она хранится пять лет. Отдельный вопрос — «можно ли посмотреть запись сессии?»: если ответить «Yes», содержимое файлов уходит как есть. Ответы на опрос и эта запись, по той же странице, для обучения не используются. Идёт ли в обучение сама копия от `/feedback`, страница прямо не говорит. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md))
+
+### Codex
+
+- **Та же настройка, что в ChatGPT.** «When you use Codex with a personal ChatGPT account, your ChatGPT model-training preference applies to your Codex conversations». Страницы не перечисляют, в каких формах Codex это действует, поэтому я пишу «для Codex с личным аккаунтом» и не делаю вывода про каждую форму. ([как используются данные](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), [справка о Codex](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan))
+- **Вторая настройка.** Нынешняя статья называет два способа отказа от обучения и пишет: «Either option is sufficient for ChatGPT conversations and Codex tasks. You don't need to do both». Отдельной настройки только для Codex в ней нет. Старого текста справки я не видел и о нём ничего не утверждаю. Если увидишь у себя ещё одну настройку, проверь и её. ([как используются данные](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance))
+- **По умолчанию** настройка включена у личных планов Free, Plus и Pro. Go в словах об обучении прямо не назван. Справка о Codex в разделе об обучении называет только Pro и Plus. ([управление данными](https://help.openai.com/en/articles/7730893-data-controls-faq), [справка о Codex](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan))
+- **Где менять.** ChatGPT в браузере → Settings → Data controls → «Improve the model for everyone». Действует на новые разговоры. ([как используются данные](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance)) Пути внутри самого приложения Codex я не нашёл. ([управление данными](https://help.openai.com/en/articles/7730893-data-controls-faq))
+- **Рабочие и учебные планы.** Business, Enterprise, Edu и API: по умолчанию не обучают. Исключение — согласие организации. ([как используются данные](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance))
+- **Отзыв.** Если ты оценил ответ и отправил отзыв, весь связанный с ним разговор может пойти в обучение, даже при выключенной настройке: «the entire conversation associated with that feedback may be used to train our models». Что отправляет команда `/feedback` в Codex, не описано, и это правило на неё я не переношу. ([как используются данные](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), [команды](https://learn.chatgpt.com/docs/developer-commands))
+
+### Что остаётся у тебя и что уходит
+
+- **Claude Code работает на твоём компьютере, но данные уходят.** «Claude Code runs locally. To interact with the LLM, Claude Code sends data over the network». Разговор и нужный модели контекст отправляются компании. Пофайлово страница не расписывает, что именно уходит. Что файл, прочитанный агентом, уходит вместе с разговором, я вывожу из устройства агента. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md))
+- **Запись разговоров на диске.** «Anything that passes through a tool is written to a transcript on disk: file contents, command output, pasted text». Записи лежат обычным текстом, без шифрования («not encrypted at rest»), в папке `.claude` в домашней папке пользователя. Записи терминальных сессий удаляются через 30 дней по умолчанию; записи сессий из приложения этим сроком по умолчанию не удаляются. История набранных запросов хранится, пока ты её не удалишь. Очистка описана для терминала: команда `claude purge`; для записей из приложения есть настройка срока `desktopSessionCleanupPeriodDays`, её пишут в файл настроек. ([папка .claude](https://code.claude.com/docs/en/claude-directory.md), [данные и обучение](https://code.claude.com/docs/en/data-usage.md))
+
+<Evidence level="B" />
+
+Мой вывод, не слова компаний: выключенная настройка обучения не значит, что файлы никуда не уходят, а «работает на компьютере» не значит «приватно». Поэтому я советую личного в рабочую папку не класть.
+
+## Чего я не нашёл
+
+Всё ниже — «не нашёл на прочитанных страницах», а не «этого нет».
+
+- **Claude Code:** с какого режима начинает приложение; возврат файлов в приложении на вкладке «Code»; просмотр изменений в папке без Git; вопрос о доверии папке в приложении; условия бесплатной недели; где в приложении включается и выключается память; в каком положении настройка обучения у Claude по умолчанию.
+- **Codex:** что происходит с чтением вне рабочей папки по умолчанию; спросит ли он перед удалением внутри папки; возврат файлов к сообщению; терминал и редактор на Free и Go, числа лимитов для бесплатных планов; путь к настройке обучения в самом приложении; назван ли Go в словах об обучении; как он обращается с кодировками.
+- **У обоих:** как работает `.docx`; прямой совет «скопируй папку перед работой»; попадает ли удалённое агентом в корзину Windows или macOS.
+
+Если ты заметишь расхождение с тем, что видишь у себя, напиши мне.
+
+## Источники
+
+<Sources>
+
+Читать источники не обязательно: они здесь, чтобы меня можно было проверить. Буква — категория доказательности, то есть вид подтверждения; что значат буквы, написано на странице <a href={pageUrl('ru', 'reference/evidence')}>«Категории доказательности и источники»</a>. Все источники, кроме запроса на GitHub, — категория **B**: страницы самих компаний, они описывают заявленные правила, а не независимую проверку. Проверено 30 ноября 2026 года; все страницы на английском. Советы компаний («начинай с осторожного режима», «сохрани копию перед возвратом») я привожу словами, без буквы: измерений, что они работают, компании не приводят.
+
+1. **Документация Claude Code (Anthropic).**
+   Что подтверждает: формы, приложение и вкладка «Code», шаги первого запуска, режимы и их подписи, граница папки и вопрос как граница, правила и их порядок, ограждение, план, контрольные точки и их пределы, файл инструкций, память, сжатие, форматы файлов, данные и запись разговоров на диске.
+   Насколько верить: **B**. Часть страниц читал выборочно (длинные страницы о приложении, режимах, ограждении и списке изменений). Для PowerShell в приложении поведение отдельно не проверено.
+   Ссылки: [обзор](https://code.claude.com/docs/en/overview.md), [приложение: быстрый старт](https://code.claude.com/docs/en/desktop-quickstart.md), [приложение: подробно](https://code.claude.com/docs/en/desktop.md), [режимы разрешений](https://code.claude.com/docs/en/permission-modes.md), [разрешения](https://code.claude.com/docs/en/permissions.md), [безопасность](https://code.claude.com/docs/en/security.md), [ограждение](https://code.claude.com/docs/en/sandboxing.md), [контрольные точки](https://code.claude.com/docs/en/checkpointing.md), [память](https://code.claude.com/docs/en/memory.md), [инструменты](https://code.claude.com/docs/en/tools-reference.md), [данные и обучение](https://code.claude.com/docs/en/data-usage.md), [папка .claude](https://code.claude.com/docs/en/claude-directory.md), [список изменений](https://code.claude.com/docs/en/changelog.md).
+
+2. **Справка и сайт Anthropic.**
+   Что подтверждает: системные требования приложения, платные планы, пятичасовой и недельный лимиты, настройка обучения для личных планов, сроки хранения.
+   Насколько верить: **B**. Страница цен не даёт даты обновления; статья о лимитах обновлена 30 октября 2026 года.
+   Ссылки: [установка приложения](https://support.claude.com/en/articles/10065433-install-claude-desktop), [лимиты Claude Code](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan), [цены](https://claude.com/pricing), [обучение моделей](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), [как менять настройки](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings), [сроки хранения](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).
+
+3. **Документация Codex (OpenAI).**
+   Что подтверждает: приложение и шаги первого запуска, режимы и подписи, ограждение и вопросы, ограждение на Windows, правила, `/plan`, панель «Review», `AGENTS.md`, память, сжатие, формы просмотра файлов, проекты.
+   Насколько верить: **B**. Подписи на твоём экране могут отличаться, открой страницы на месте. Что с чтением вне папки по умолчанию, на прочитанных страницах прямо не сказано; правила чтения можно настроить. Как подписана кнопка «открыть папку», страницы не показывают: названа команда и сочетание клавиш.
+   Ссылки: [быстрый старт](https://learn.chatgpt.com/docs/quickstart), [команды приложения](https://learn.chatgpt.com/docs/reference/commands), [облачные среды](https://learn.chatgpt.com/docs/environments/cloud-environments), [режимы Codex](https://learn.chatgpt.com/docs/environments/modes), [разрешения](https://learn.chatgpt.com/docs/permissions), [Codex на Windows](https://learn.chatgpt.com/docs/windows/windows-app), [ограждение на Windows](https://learn.chatgpt.com/docs/windows/windows-sandbox), [согласия и безопасность](https://learn.chatgpt.com/docs/agent-approvals-security), [ограждение](https://learn.chatgpt.com/docs/sandboxing), [режимы](https://learn.chatgpt.com/docs/permission-modes), [правила](https://learn.chatgpt.com/docs/agent-configuration/rules), [проверка изменений](https://learn.chatgpt.com/docs/code-review), [команды](https://learn.chatgpt.com/docs/developer-commands), [справочник команд](https://learn.chatgpt.com/docs/reference/slash-commands), [файл инструкций](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [память](https://learn.chatgpt.com/docs/customization/memories), [проекты](https://learn.chatgpt.com/docs/projects), [просмотр файлов](https://learn.chatgpt.com/docs/artifacts-viewer), [картинки](https://learn.chatgpt.com/docs/image-inputs), [советы по работе](https://learn.chatgpt.com/guides/best-practices), [цены в документации](https://learn.chatgpt.com/docs/pricing).
+
+4. **Справка и сайт OpenAI.**
+   Что подтверждает: в каких планах доступен Codex (пять страниц, которые расходятся), общий запас Work и Codex, настройка обучения, отзыв и обучение.
+   Насколько верить: **B**. Страницы о планах расходятся между собой, а страницы об обучении правились в день сверки; даты у них не везде указаны.
+   Ссылки: [справка о Codex](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan), [расход Work и Codex](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex), [цены ChatGPT](https://chatgpt.com/pricing), [репозиторий Codex](https://github.com/openai/codex), [управление данными](https://help.openai.com/en/articles/7730893-data-controls-faq), [как используются данные](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance).
+
+5. **Запрос на GitHub.**
+   Что подтверждает: только то, что запрос пользователей на `/rewind` у Codex открыт. Это не документация.
+   Ссылки: [запрос на `/rewind`](https://github.com/openai/codex/issues/11626).
+
+Что граница папки — это «место старта, а не сейф», что копия папки нужна, что «Auto» у двух программ значит разное и что «слово „проект“ у Codex шире» — мои выводы из этих страниц, не слова компаний.
+
+</Sources>
