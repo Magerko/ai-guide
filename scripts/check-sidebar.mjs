@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const docs = join(root, 'src/content/docs');
 const dist = join(root, 'dist');
+// Same normalisation as in astro.config.mjs: the deploy build lives under /ai-guide.
+const rawBase = process.env.BASE_PATH || '/';
+const base = rawBase === '/' ? '' : '/' + rawBase.replace(/^\/+|\/+$/g, '');
 const LANGS = ['ru', 'uk'];
 // The home page is a splash page without a menu on purpose.
 const EXCLUDED = new Set(['index']);
@@ -48,7 +51,7 @@ for (const lang of LANGS) {
   const hrefs = new Set([...menuOf(readFileSync(probe, 'utf8')).matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]));
   for (const p of pages) {
     if (EXCLUDED.has(p) || p === '') continue;
-    const url = `/${lang}/${p}/`;
+    const url = `${base}/${lang}/${p}/`;
     if (!hrefs.has(url)) errors.push(`${lang}: страницы нет в меню: ${url}`);
   }
   console.log(`${lang}: страниц ${pages.length}, ссылок в меню ${hrefs.size}`);
