@@ -2,17 +2,12 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import { GOATCOUNTER_CODE, REPO_URL } from './src/site-config.ts';
+import { buildSidebar } from './src/sidebar.ts';
 
 const site = process.env.SITE_URL || 'http://localhost:4321';
 const rawBase = process.env.BASE_PATH || '/';
 // Normalise to "/" or "/name" so both "name" and "/name/" work in CI variables.
 const base = rawBase === '/' ? '/' : '/' + rawBase.replace(/^\/+|\/+$/g, '');
-
-const group = (label, uk, directory) => ({
-  label,
-  translations: { uk },
-  items: [{ autogenerate: { directory } }],
-});
 
 export default defineConfig({
   site,
@@ -51,12 +46,7 @@ export default defineConfig({
         PageTitle: './src/components/overrides/PageTitle.astro',
         Sidebar: './src/components/overrides/Sidebar.astro',
       },
-      sidebar: [
-        group('С чего начать', 'З чого почати', 'start'),
-        group('AI для каждого', 'ШІ для кожного', 'basics'),
-        group('Agent Labs', 'Agent Labs', 'labs'),
-        group('Справочник', 'Довідник', 'reference'),
-      ],
+      sidebar: buildSidebar(),
       plugins: [
         starlightLinksValidator({
           errorOnInconsistentLocale: true,

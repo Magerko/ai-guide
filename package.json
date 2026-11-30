@@ -16,7 +16,8 @@
     "check:links": "astro build",
     "check:release": "node scripts/check-drafts.mjs",
     "check:external": "node scripts/check-external.mjs",
-    "check": "node scripts/check-i18n.mjs && node scripts/check-deps.mjs && astro build"
+    "check:sidebar": "node scripts/check-sidebar.mjs",
+    "check": "node scripts/check-i18n.mjs && node scripts/check-deps.mjs && astro build && node scripts/check-sidebar.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
