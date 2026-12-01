@@ -231,7 +231,7 @@ Anthropic советует не подключать банковские и м�
 Следующий урок — <a href={pageUrl('ru', 'basics/13-first-automations')}>«Мои первые простые автоматизации»</a>: как записать повторяющееся дело шаблоном и что из этого стоит запускать без тебя. Если агент уже сделал лишнее, загляни в разбор <a href={pageUrl('ru', 'why-failed/04-unrequested-action')}>«Агент сделал то, о чём не просили»</a>. А как подготовить папку и её копию, прежде чем дать агенту файлы, — в разделе <a href={pageUrl('ru', 'practice')}>«Агенты на практике»</a>.
 
 <details>
-<summary>Для любопытных: подробности, числа и настройки</summary>
+<summary id="curious">Для любопытных: подробности, числа и настройки</summary>
 
 Числа ниже с годом и тем, чьи они. Выводов «кто лучше» из них делать нельзя.
 
@@ -292,13 +292,13 @@ Anthropic советует не подключать банковские и м�
 8. **Во сколько раз больше:** Anthropic, 2025.
    Что подтверждает: в данных Anthropic агент обычно расходовал примерно в четыре раза больше, чем обычный чат.
    Насколько верить: **C**. Данные одной компании, методики нет, считали объём текста, а не деньги.
-   Ссылка: [Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system).
+   Ссылка: [Anthropic](https://www.anthropic.com/research/multi-agent-research-system).
 
 9. **Советы компаний** (без буквы). Минимум прав: OWASP, NCSC, Microsoft, OpenAI; на короткий срок — только NCSC и Microsoft. Отдельный профиль браузера: Anthropic; следить за агентом на важных сайтах, например банковских: OpenAI (статья о внедрении инструкций); не вставлять пароли и данные карты в разговор: OpenAI; отдельная папка и резервные копии: Anthropic о Cowork; не подключать банковские и медицинские аккаунты: только Anthropic; экономить: новый разговор на новую задачу, точное задание — Anthropic, OpenAI. О том, что Claude видит всё, что видно с аккаунта, написано в справке Claude (**B**); о других сервисах такого я не нашёл.
    Насколько верить: советы, измерений они не приводят, в основном для организаций. «Отдельный ящик» — моя идея, ни у кого не найдена. Lockdown Mode — справка и анонс OpenAI, **B**; слова «not necessary for most users» — из анонса.
    Ссылки: [NCSC](https://www.ncsc.gov.uk/blogs/thinking-carefully-before-adopting-agentic-ai), [OpenAI](https://openai.com/index/prompt-injections/), [OpenAI: облачный браузер](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt), [Claude in Chrome](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely), [Claude Cowork](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely), [Claude: подключение Google](https://support.claude.com/en/articles/10166901), [Lockdown Mode: справка](https://help.openai.com/en/articles/20001061-lockdown-mode), [Lockdown Mode: анонс](https://openai.com/index/introducing-lockdown-mode-and-elevated-risk-labels-in-chatgpt/).
 
-10. **Числа блока «Для любопытных» о проверках и расходе:** Z. Ji и соавторы, 2026; Anthropic, 18 февраля 2026; L. Bai и соавторы, 2026.
+10. **Числа блока [«Для любопытных»](#curious) о проверках и расходе:** Z. Ji и соавторы, 2026; Anthropic, 18 февраля 2026; L. Bai и соавторы, 2026.
    Что подтверждают: Ji — независимая проверка автоматического режима Claude Code на 253 действиях, доля пропусков 81,0 %; авторы называют это иной нагрузкой, а не опровержением. Anthropic — у новых пользователей полное автоодобрение примерно в 20 % сессий, с опытом больше 40 %; новые пользователи прерывают агента в 5 % ходов, опытные примерно в 9 %. Bai — на задачах программирования агент потребляет по аннотации примерно в 1000 раз больше токенов, чем при вопросах о коде, а на одной и той же задаче расход от запуска к запуску различается до 30 раз.
    Насколько верить: **C**. Ji и Bai — исследования с сайта arXiv, насколько мне известно, без независимой проверки; Anthropic — данные компании о своём продукте, в основном о программировании. У Bai числа внутри статьи не согласованы, поэтому в уроке «в сотни и более раз», а не «в тысячу». У Ji сверена аннотация, у Anthropic и Bai страницы; сверено 30 ноября 2026 года.
    Ссылки: [Ji](https://arxiv.org/abs/2604.04978), [Anthropic](https://www.anthropic.com/research/measuring-agent-autonomy), [Bai](https://arxiv.org/abs/2604.22750).

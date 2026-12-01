@@ -25,7 +25,9 @@ export default defineConfig({
       },
       editLink: { baseUrl: `${REPO_URL}/edit/main/` },
       social: [{ icon: 'github', label: 'GitHub', href: REPO_URL }],
-      head: GOATCOUNTER_CODE
+      head: [
+        { tag: 'script', attrs: { src: `${base === '/' ? '' : base}/open-details.js`, defer: true } },
+        ...(GOATCOUNTER_CODE
         ? [
             {
               tag: 'script',
@@ -38,7 +40,8 @@ export default defineConfig({
                 `document.head.appendChild(s); }`,
             },
           ]
-        : [],
+        : []),
+      ],
       customCss: ['./src/styles/layout.css'],
       routeMiddleware: './src/route-data/og-image.ts',
       components: {

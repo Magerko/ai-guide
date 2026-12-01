@@ -228,7 +228,7 @@ Claude Code — агент Anthropic для работы с файлами на 
 Если делаешь проект <a href={pageUrl('ru', 'projects/01-first-digital-project')}>«Мой первый цифровой проект»</a>, после этого урока доступен шаг 3.
 
 <details>
-<summary>Для любопытных: числа из исследований</summary>
+<summary id="curious">Для любопытных: числа из исследований</summary>
 
 Все числа ниже — из исследований, с указанием модели и года; на бытовые задачи в сегодняшних сервисах они не переносятся.
 
@@ -250,7 +250,7 @@ Claude Code — агент Anthropic для работы с файлами на 
 1. **Документация для разработчиков о цикле агента и о том, кто его заканчивает:** Anthropic, OpenAI, Google.
    Что подтверждает: модель решает, вызвать ли инструмент; программа выполняет; результат возвращается модели; цикл идёт, пока она не ответит без нового действия; программа может добавить предел шагов. В документации Claude Code: «Claude stops when the work looks done».
    Насколько верить: **B** — документация компаний о том, как устроены их системы. Это интерфейсы и программы для разработчиков; режимы чат-сервисов так подробно не описаны. Предел шагов задаёт программа, а не модель.
-   Ссылки: [Anthropic: как работают инструменты](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works), [Claude Code: как он работает](https://code.claude.com/docs/en/how-claude-code-works.md), [Claude Code: рекомендации](https://code.claude.com/docs/en/best-practices.md), [OpenAI: запуск агентов](https://developers.openai.com/api/docs/guides/agents/running-agents.md), [OpenAI: практическое руководство](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Google ADK](https://adk.dev/runtime/event-loop/), [Gemini API](https://aistudio.google.com/docs/function-calling), [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).
+   Ссылки: [Anthropic: как работают инструменты](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works), [Claude Code: как он работает](https://code.claude.com/docs/en/how-claude-code-works.md), [Claude Code: рекомендации](https://code.claude.com/docs/en/best-practices.md), [OpenAI: запуск агентов](https://developers.openai.com/api/docs/guides/agents/running-agents.md), [OpenAI: практическое руководство](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Google ADK](https://adk.dev/runtime/event-loop/), [Gemini API](https://aistudio.google.com/docs/function-calling), [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents).
 
 2. **Признания компаний о «готово» без проверки.**
    Что подтверждает: Anthropic (управление компьютером) — Claude иногда ведёт себя так, будто действия удались, не проверив результат; Claude Code — «Claude said it was done and it wasn't quite»; OpenAI советует проверять сохранённый результат, прежде чем сообщать об успехе.

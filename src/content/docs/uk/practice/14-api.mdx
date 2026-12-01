@@ -22,13 +22,13 @@ import Sources from '../../../../components/Sources.astro';
 
 ## Навіщо мені це знати?
 
-Уяви, що ти платиш за ШІ-чат. Ставиш у браузер розширення (додаток до браузера) для перекладу сторінок, а воно просить «вставити API-ключ». За чат ти вже платиш. Навіщо ще ключ і що буде, якщо він опиниться не там?
+Уяви, що ти платиш за ШІ-чат (ШІ — штучний інтелект; англійською AI). Ставиш у браузер розширення (додаток до браузера) для перекладу сторінок, а воно просить «вставити API-ключ». За чат ти вже платиш. Навіщо ще ключ і що буде, якщо він опиниться не там?
 
 Мені здається, найчастіше ключ тобі не потрібен. Якщо ж просять, корисно знати, чим ризикуєш, як обмежити витрати й що робити, коли ключ витік.
 
 ## Що відбувається?
 
-Чат зроблено для людини: вікно, кнопки, вхід в акаунт. Програмі вікно ні до чого, їй потрібен **вхід для програм**: вона відправляє звернення й отримує відповідь у заздалегідь обумовленому вигляді. Він називається **API** (application programming interface). Такі входи є й у карт, банків; тут ідеться про ШІ-сервіси.
+Чат зроблено для людини: вікно, кнопки, вхід в акаунт. Програмі вікно ні до чого, їй потрібен **вхід для програм**: вона відправляє звернення й отримує відповідь у заздалегідь обумовленому вигляді. Він називається **API** (application programming interface). Такі входи є й в онлайн-мап і банків; тут ідеться про ШІ-сервіси.
 
 Програма шле моделі **звернення**: у ньому назва моделі, системні інструкції, попередні повідомлення й нове повідомлення. У відповідь приходять текст і підрахунок токенів: скільки відправлено й скільки отримано (<a href={pageUrl('uk', 'basics/05-documents-and-context-window')}>п’ятий урок</a>).
 
@@ -40,7 +40,7 @@ import Sources from '../../../../components/Sources.astro';
 
 ## Чому це відбувається?
 
-Програмі вікно не потрібне, тому в сервісів для неї є окремий вхід. У ньому немає людини, що ввела пароль, і програму впізнають за ключем. Звідси наслідок: у кого ключ, той і витрачає.
+Програмі вікно не потрібне, тому в сервісів для неї є окремий вхід. У ньому немає людини, що ввела пароль, і програму впізнають, наприклад, за ключем. Звідси наслідок: у кого ключ, той і витрачає.
 
 ## Як це працює?
 
@@ -57,7 +57,7 @@ import Sources from '../../../../components/Sources.astro';
 
 ### Гроші
 
-В Anthropic, OpenAI і Google оплата чату й API окрема: це різні акаунти для оплати. Але частина підписок дає щомісячні кредити на API. **Кредити** — сума на акаунті API, куплена або подарована, а не позика. Їх треба окремо отримати й прив’язати, і ключ усе одно потрібен. OpenAI описує й інше: у програмах, які це підтримують, можна ввійти за планом ChatGPT, і ключ там не потрібен. В Anthropic прив’язується акаунт для оплати API, підписку прив’язати не можна. У Google такого входу я не знайшов.
+В Anthropic, OpenAI і Google оплата чату й API окрема: це різні акаунти для оплати. Але частина підписок дає щомісячні кредити на API. **Кредити** — сума на акаунті API, куплена або подарована, а не позика. Їх треба окремо отримати й прив’язати; якщо програма просить ключ, кредити його не замінюють. OpenAI описує й інше: у програмах, які це підтримують, можна ввійти за планом ChatGPT, і ключ там не потрібен. В Anthropic прив’язується акаунт для оплати API, підписку прив’язати не можна. У Google такого входу я не знайшов.
 
 <Evidence level="B" />
 
@@ -67,7 +67,7 @@ import Sources from '../../../../components/Sources.astro';
 
 У вправі підрахунок простіший за справжній.
 
-Частіше оплата починається з передоплати: в OpenAI це сказано прямо, в Anthropic — для більшості організацій, у Google можлива й оплата потім. Автопоповнення є в усіх трьох: коли баланс опускається нижче порогу, він поповнюється сам. В OpenAI воно ввімкнене одразу під час налаштування; у Google необов’язкове; в Anthropic, що стоїть за замовчуванням, я не знайшов.
+Частіше оплата починається з передоплати: в OpenAI це сказано прямо, в Anthropic — для більшості організацій, у Google новим користувачам за замовчуванням дають передоплату, але можлива й оплата потім. Автопоповнення є в усіх трьох: коли баланс опускається нижче порогу, він поповнюється сам. В OpenAI воно ввімкнене одразу під час налаштування; у Google необов’язкове; в Anthropic, що стоїть за замовчуванням, я не знайшов.
 
 <Evidence level="B" />
 
@@ -79,7 +79,7 @@ import Sources from '../../../../components/Sources.astro';
 
 Лист «витрачено стільки-то» лише повідомляє. Власну межу, яка зупиняє, вмикаєш ти сам.
 
-Що лист лише повідомляє, пишуть OpenAI і Google; в Anthropic листи описано окремо від межі. Межа, яка зупиняє, є в усіх трьох, але ставиш її ти сам: в OpenAI звичайна межа лише стежить, зупиняє жорстка. Ставиться вона не на ключ, а на організацію, проєкт або робочий простір (окремий розділ акаунта з власними налаштуваннями й витратами); в Anthropic у разі входу через чужу програму — на неї. Окрім твоєї, у всіх трьох є місячна межа рівня, яку задає сама компанія.
+Що лист лише повідомляє, пишуть OpenAI і Google; в Anthropic листи описано окремо від межі. Межа, яка зупиняє, є в усіх трьох, але ставиш її ти сам: в OpenAI звичайна межа лише стежить, зупиняє жорстка. Ставиться вона не на ключ, а на організацію (увесь твій акаунт API), проєкт або робочий простір (так називають окремий розділ акаунта з власними налаштуваннями й витратами); в Anthropic у разі входу через чужу програму — на неї. Окрім твоєї, у всіх трьох є місячна межа рівня, яку задає сама компанія (рівень — сходинка, на яку компанія сама ставить акаунт).
 
 <Evidence level="B" />
 
@@ -99,7 +99,7 @@ import Sources from '../../../../components/Sources.astro';
 
 ШІ-чат, знімок екрана, спільну папку й папку агента додаю від себе: знімок читає будь-хто, до кого він потрапив, а прочитане агентом потрапляє в контекст (<a href={pageUrl('uk', 'basics/04-asking-and-context')}>четвертий урок</a>).
 
-Усі три компанії пишуть, що вимикають знайдені ключі, які витекли, але в кожної свій обсяг: Anthropic — відкриті сховища коду на сайті GitHub, OpenAI — відкритий інтернет і застосунки в магазинах, Google — ключі Gemini API, що витекли. OpenAI пише, що знайдений ключ вимикається негайно, Google — що швидко зупиняється; за який час ключ знайдуть, не пише ніхто. Чатів, пошти, знімків екрана й закритих папок не назвав ніхто.
+Усі три компанії пишуть, що вимикають знайдені ключі, які витекли, але в кожної свій обсяг: Anthropic — відкриті сховища коду на сайті GitHub, OpenAI — відкритий інтернет і застосунки в магазинах, Google — ключі Gemini API (вхід для програм до моделей Google), що витекли. OpenAI пише, що знайдений ключ вимикається негайно, Google — що швидко зупиняється ключ нового виду (authorization key; нові ключі AI Studio саме такі); за який час ключ знайдуть, не пише ніхто. Чатів, пошти, знімків екрана й закритих папок не назвав ніхто.
 
 <Evidence level="B" />
 
@@ -132,7 +132,7 @@ import Sources from '../../../../components/Sources.astro';
 **Якщо ключ витік.**
 
 1. Зайди в кабінет компанії сам, а не за посиланням із листа.
-2. Відклич ключ, навіть якщо лише підозрюєш витік: так радять Anthropic і OpenAI. Програма, яка ним користується, зупиниться.
+2. Відклич ключ, навіть якщо лише підозрюєш витік: так радять Anthropic і OpenAI. В Anthropic вибирай «Delete» (назовсім), а не «Disable» (ключ можна ввімкнути знову). Програма, яка ним користується, зупиниться.
 3. Подивися витрати й звернення до моделі: свіжі можуть бути ще не видні.
 4. Якщо витрати чужі, напиши в підтримку. Ключ у листі не надсилай.
 5. Прибери ключ звідти, куди він потрапив: знімок, файл, повідомлення.
@@ -140,7 +140,7 @@ import Sources from '../../../../components/Sources.astro';
 
 Google радить спершу створити новий ключ, щоб програма, яка працює, не зупинилася. Я ставлю «відкликати» першим: це мій висновок для однієї програми, простій якої дешевший за чужі витрати. Як швидко відкликаний ключ перестає працювати, я не знайшов: гарантії немає. Видалене повідомлення з ключем ключа не відкликає, а відкликання не повертає витраченого.
 
-За умовами всіх трьох компаній власник акаунта відповідає за те, що робиться під ним. Куплені кредити за загальним правилом не повертають (у Google — для передоплати); виняток для чужих витрат, із перевіркою, прямо названо лише в OpenAI. Про несподівані списання через вразливість Google відсилає в підтримку з питань оплати; в Anthropic про крадіжку ключа я не знайшов.
+За умовами всіх трьох компаній власник акаунта відповідає за те, що робиться під ним. Куплені кредити за загальним правилом не повертають (у Google — для передоплати); виняток для чужих витрат, із перевіркою, прямо названо лише в OpenAI. Про несподівані списання через вразливість Google відсилає в підтримку з питань оплати; в Anthropic про повернення грошей у разі крадіжки ключа я не знайшов.
 
 <Evidence level="B" />
 
@@ -308,15 +308,15 @@ Google радить спершу створити новий ключ, щоб п
 Підключення сервісів до агента — <a href={pageUrl('uk', 'practice/10-mcp')}>урок P10</a>. Якщо щось пішло не так — <a href={pageUrl('uk', 'why-failed')}>«Чому це не спрацювало?»</a>.
 
 <details>
-<summary>Для допитливих: як компанії визначають API, межа в трьох компаній, програма-агент і ключ, дані, повернення ключа, вимірювання витоків</summary>
+<summary id="curious">Для допитливих: як компанії визначають API, межа в трьох компаній, програма-агент і ключ, дані, повернення ключа, вимірювання витоків</summary>
 
 **Визначення API.** Anthropic пише, що API дозволяє твоєму коду користуватися її моделями. OpenAI називає свій API єдиним інтерфейсом до моделей, про програми прямо не пише. У Google визначення я не знайшов. «Вхід для програм» — моє спрощення: API пробують і в браузері.
 
-**Межа в трьох компаній.** В Anthropic, коли встановленої межі досягнуто, звернення повертають помилку; межа ставиться на організацію й робочий простір, а в разі входу через чужу програму — на неї; ця межа неточна, підсумок може трохи її перевищити. В OpenAI зупиняє лише жорстка межа (hard spend limit): її вмикають окремо, звичайна лише стежить; ставиться на організацію й проєкт. У Google три речі. У Google Cloud бюджет «лише зі сповіщеннями» витрат не обмежує, а межа витрат ставить на паузу нове використання сервісу в проєкті; зупинка не миттєва, і за перевитрату відповідаєш ти. Зупинку платних звернень за межею проєкту в AI Studio називає сторінка планів Google, але функція експериментальна, і перевитрата можлива; затримку близько 10 хвилин сказано і про неї, і про баланс передоплати. Межу рівня задає компанія в усіх трьох: в Anthropic, коли її досягнуто, використання API призупиняється до наступного місяця, в OpenAI це «approved usage limit» організації з окремою помилкою, у Google сервіс ставиться на паузу для всіх пов’язаних проєктів.
+**Межа в трьох компаній.** В Anthropic, коли встановленої межі досягнуто, звернення повертають помилку; межа ставиться на організацію й робочий простір, а в разі входу через чужу програму — на неї; ця межа неточна, підсумок може трохи її перевищити. В OpenAI зупиняє лише жорстка межа (hard spend limit): її вмикають окремо, звичайна лише стежить; ставиться на організацію й проєкт. У Google три речі. У Google Cloud бюджет «лише зі сповіщеннями» витрат не обмежує, а межа витрат ставить на паузу нове використання сервісу в проєкті; зупинка не миттєва, і за перевитрату відповідаєш ти. Зупинку платних звернень, коли досягнуто межі проєкту в AI Studio, називає сторінка планів Google, але функція експериментальна, і перевитрата можлива; затримку близько 10 хвилин сказано і про неї, і про баланс передоплати. Межу рівня задає компанія в усіх трьох: в Anthropic, коли її досягнуто, використання API призупиняється до наступного місяця, в OpenAI це «approved usage limit» організації з окремою помилкою, у Google сервіс ставиться на паузу для всіх пов’язаних проєктів.
 
 <Evidence level="B" />
 
-**Програма-агент і ключ.** Кредити Anthropic не покривають Claude Code й оплату через вхід у чужу програму, кредити OpenAI — Codex за ключем; у Google кредити працюють, якщо платний баланс більший за нуль. Якщо є і підписка, і ключ, частина витрат може піти за ключем. Claude Code (агент Anthropic для роботи з файлами, <a href={pageUrl('uk', 'practice/03-claude-code')}>урок P3</a>, необов’язково) у версії, де команди пишуть текстом, і в програмах, збудованих на ній (наприклад, у розширенні для редактора коду), використовує ключ, якщо його задано на комп’ютері й є твоє схвалення; він питає один раз і запам’ятовує відповідь. Коли програма працює сама, не ставлячи запитань, ключ береться завжди, якщо він є. Застосунок Claude й хмарні сесії цей ключ не читають.
+**Програма-агент і ключ.** Кредити Anthropic не покривають Claude Code (окрім запуску без запитань командою claude -p зі своїм ключем) й оплату через вхід у чужу програму, кредити OpenAI — Codex за ключем; у Google за передоплати кредити працюють, якщо платний баланс більший за нуль. Якщо є і підписка, і ключ, частина витрат може піти за ключем. Claude Code (агент Anthropic для роботи з файлами, <a href={pageUrl('uk', 'practice/03-claude-code')}>урок P3</a>, необов’язково) у версії, де команди пишуть текстом, і в програмах, збудованих на ній (наприклад, у розширенні для редактора коду), використовує ключ, якщо його задано на комп’ютері й є твоє схвалення; він питає один раз і запам’ятовує відповідь. Коли програма працює сама, не ставлячи запитань, ключ береться завжди, якщо він є. Застосунок Claude й хмарні сесії цей ключ не читають.
 
 <Evidence level="B" />
 
@@ -371,12 +371,12 @@ Codex (агент OpenAI, <a href={pageUrl('uk', 'practice/04-openai-codex')}>у
    Посилання: [Anthropic: чому API оплачується окремо](https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan), [Anthropic: кредити підписникам](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers.md), [Anthropic: акаунт у чужій програмі](https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app), [OpenAI: оплата в ChatGPT і на платформі](https://help.openai.com/en/articles/9039756-billing-settings-in-chatgpt-vs-platform), [OpenAI: кредити API](https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md), [OpenAI: план в інших програмах](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites), [Google: плани](https://aistudio.google.com/docs/google-ai-plans.md.txt).
 
 3. **Ціна в токенах.** Сторінки цін трьох компаній.
-   Що підтверджує: ціна за токени, відправлені й отримані окремо; повторна частина за іншою ціною та платні інструменти — в усіх трьох, при цьому в Anthropic кешування вмикають (поле cache_control), і перший запис у кеш дорожчий за звичайне відправлення; приховані міркування як отримані токени — в OpenAI («billed as output tokens») і Google, в Anthropic я це не перевіряв.
+   Що підтверджує: ціна за токени, відправлені й отримані окремо; повторна частина за іншою ціною та платні інструменти — в усіх трьох, при цьому в Anthropic знижку на повтор вмикає сама програма, і перший запис такої частини дорожчий за звичайне відправлення; приховані міркування як отримані токени — в OpenAI («billed as output tokens») і Google, в Anthropic я це не перевіряв.
    Наскільки довіряти: **B**.
    Посилання: [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing.md), [OpenAI](https://developers.openai.com/api/docs/pricing.md), [OpenAI: міркування](https://developers.openai.com/api/docs/guides/reasoning.md), [Google](https://aistudio.google.com/docs/pricing.md.txt).
 
 4. **Передоплата й автопоповнення.** Довідка Anthropic і OpenAI, документація Google.
-   Що підтверджує: автопоповнення є в усіх трьох і спрацьовує, коли баланс опускається нижче порогу; в OpenAI воно «turned on by default during setup», у Google «optional»; в Anthropic за замовчуванням я не знайшов. Передоплата: в OpenAI нові рахунки, в Anthropic «most organizations», у Google «New accounts begin on the Free Tier», можлива й оплата потім.
+   Що підтверджує: автопоповнення є в усіх трьох і спрацьовує, коли баланс опускається нижче порогу; в OpenAI воно «turned on by default during setup», у Google «optional»; в Anthropic, що стоїть за замовчуванням, я не знайшов. Передоплата: в OpenAI нові рахунки, в Anthropic «most organizations», у Google «New users default to the Prepay billing plan», можлива й оплата потім.
    Наскільки довіряти: **B**.
    Посилання: [Anthropic](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage), [OpenAI](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing), [Google](https://aistudio.google.com/docs/billing.md.txt).
 
@@ -392,11 +392,11 @@ Codex (агент OpenAI, <a href={pageUrl('uk', 'practice/04-openai-codex')}>у
 
 7. **Де не тримати ключ; окремий ключ; відкликання.** Довідка й документація трьох компаній.
    Що підтверджує: Anthropic радить не тримати ключ у «source control, client-side code, and prompts», не включати його в публічні обговорення, листи й заявки в підтримку; Google радить поводитися з ключем «like a password», Google Cloud попереджає про адресу сторінки; окремий ключ радять Anthropic (за середовищами розробки, тестів і робочим), Google Cloud і OpenAI («separate API keys for each feature, team, product, or project»); в Anthropic і OpenAI можна задати строк дії ключа; права ключа OpenAI звужує, за замовчуванням вони повні; Google AI Studio створює ключ новому користувачеві після прийняття умов, Claude Code за одного зі способів входу створює ключ сам; у разі витоку Anthropic і OpenAI радять не зволікати з відкликанням чи заміною, Google — спершу створити новий ключ; видалений ключ OpenAI «cannot be used»; в Anthropic вимкнення оборотне, видалення ні; у Google Cloud видалений ключ можна повернути протягом 30 днів. Як швидко відкликаний ключ перестає працювати, я не знайшов ніде.
-   Наскільки довіряти: **B**, це поради й опис функцій, а не вимірювання користі.
-   Посилання: [Anthropic: безпека ключів](https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure), [Anthropic: ключі](https://platform.claude.com/docs/en/manage-claude/api-keys.md), [OpenAI: безпека ключів](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety), [OpenAI: де знайти ключ](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key), [Google: ключ Gemini API](https://aistudio.google.com/docs/api-key.md.txt), [Google Cloud: ключі](https://docs.cloud.google.com/docs/authentication/api-keys), [Google Cloud: поради щодо ключів](https://docs.cloud.google.com/docs/authentication/api-keys-best-practices), [Claude Code: вхід](https://code.claude.com/docs/en/authentication.md).
+   Наскільки довіряти: **B** — для опису функцій; поради компаній літери не отримують.
+   Посилання: [Anthropic: безпека ключів](https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure), [Anthropic: ключі](https://platform.claude.com/docs/en/manage-claude/api-keys.md), [OpenAI: безпека ключів](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety), [OpenAI: захист акаунта](https://help.openai.com/en/articles/8304786-how-can-i-keep-my-openai-accounts-secure), [OpenAI: проєкти](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform), [Anthropic: якщо ключ скомпрометовано](https://support.claude.com/en/articles/8384961-what-should-i-do-if-i-suspect-my-api-key-has-been-compromised), [OpenAI: де знайти ключ](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key), [Google: ключ Gemini API](https://aistudio.google.com/docs/api-key.md.txt), [Google Cloud: ключі](https://docs.cloud.google.com/docs/authentication/api-keys), [Google Cloud: поради щодо ключів](https://docs.cloud.google.com/docs/authentication/api-keys-best-practices), [Claude Code: вхід](https://code.claude.com/docs/en/authentication.md).
 
 8. **Вимкнення знайдених ключів.** Довідка трьох компаній і GitHub.
-   Що підтверджує: Anthropic — GitHub шукає у відкритих репозиторіях, ключ вимикається, власник отримує лист; OpenAI — ключ, знайдений у відкритому інтернеті або в застосунку з магазину, «disabled immediately»; Google — за замовчуванням блокує ключі Gemini API, що витекли й були використані, «quickly stops», про сповіщення лише планує; GitHub за замовчуванням перевіряє відкриті репозиторії й пакети npm, а відкликати ключ чи ні, вирішує компанія. Чати, пошту, знімки й закриті папки ніхто не назвав; за який час ключ знайдуть, я не знайшов ніде.
+   Що підтверджує: Anthropic — GitHub шукає у відкритих сховищах коду, ключ вимикається, власник отримує лист; OpenAI — ключ, знайдений у відкритому інтернеті або в застосунку з магазину, «disabled immediately»; Google — за замовчуванням блокує ключі Gemini API, що витекли й були використані; «quickly stops» — про ключі нового виду; про сповіщення лише планує; GitHub за замовчуванням перевіряє відкриті сховища коду й набори готового коду npm, а відкликати ключ чи ні, вирішує компанія. Чати, пошту, знімки й закриті папки ніхто не назвав; за який час ключ знайдуть, я не знайшов ніде.
    Наскільки довіряти: **B**. Гарантії немає.
    Посилання: [Anthropic](https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure), [OpenAI](https://help.openai.com/en/articles/8304786-how-can-i-keep-my-openai-accounts-secure), [Google: помилки](https://aistudio.google.com/docs/troubleshooting.md.txt), [Google: ключ](https://aistudio.google.com/docs/api-key.md.txt), [GitHub: шаблони секретів](https://docs.github.com/en/code-security/secret-scanning/introduction/supported-secret-scanning-patterns), [GitHub: програма партнерів](https://docs.github.com/en/code-security/secret-scanning/secret-scanning-partnership-program/secret-scanning-partner-program).
 
@@ -406,12 +406,12 @@ Codex (агент OpenAI, <a href={pageUrl('uk', 'practice/04-openai-codex')}>у
    Посилання: [Anthropic: навчання](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training), [Anthropic: умови](https://www.anthropic.com/legal/commercial-terms), [OpenAI: дані](https://developers.openai.com/api/docs/guides/your-data.md), [OpenAI: умови](https://openai.com/policies/services-agreement/), [Google: умови](https://aistudio.google.com/docs/terms), [Google: ціни](https://aistudio.google.com/docs/pricing.md.txt).
 
 10. **Відповідальність власника акаунта, повернення, передавання ключа.** Умови й довідка трьох компаній.
-    Що підтверджує: «Customer is responsible for all activity under its account» (Anthropic); «all activities that occur under its Account» (OpenAI); у Google в умовах названо й ключі; повернення — загальне правило: куплені кредити не повертають («All credit purchases are non-refundable» в Anthropic; «Credits are non-refundable unless required by law or contract, or an approved exception applies» в OpenAI; у Google для передоплати повернення не допускаються); в OpenAI використані кредити «may qualify only for confirmed unauthorized use» або перевіреного коригування оплати; про чужу купівлю кредитів OpenAI радить повідомити банк; у Google на сторінці про ключі Gemini API про несподівані списання через вразливість — підтримка з питань оплати; в Anthropic про крадіжку ключа не знайдено. OpenAI забороняє купувати, продавати й передавати ключі третім особам; Anthropic і Google пишуть «не ділися» й «тримай у таємниці».
+    Що підтверджує: «Customer is responsible for all activity under its account» (Anthropic); «all activities that occur under its Account» (OpenAI); у Google в умовах названо й ключі; повернення — загальне правило: куплені кредити не повертають («All credit purchases are non-refundable» в Anthropic; «Credits are non-refundable unless required by law or contract, or an approved exception applies» в OpenAI; у Google для передоплати повернення не допускаються); в OpenAI використані кредити «may qualify only for confirmed unauthorized use» або перевіреного коригування оплати; про чужу купівлю кредитів OpenAI радить повідомити банк; у Google на сторінці про ключі Gemini API про несподівані списання через вразливість — підтримка з питань оплати; в Anthropic про повернення грошей у разі крадіжки ключа не знайдено. OpenAI забороняє купувати, продавати й передавати ключі третім особам; Anthropic і Google пишуть «не ділися» й «тримай у таємниці».
     Наскільки довіряти: **B**. Слів «за ключ, що витік, платиш ти» я ні в кого не знайшов: це мій висновок. Закон країни може змінювати умови.
-    Посилання: [Anthropic: умови](https://www.anthropic.com/legal/commercial-terms), [OpenAI: умови](https://openai.com/policies/services-agreement/), [Google Cloud: умови](https://cloud.google.com/terms), [OpenAI: передоплата](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing), [OpenAI: несанкціоновані списання](https://help.openai.com/en/articles/7242625-unauthorized-chatgpt-or-api-credit-purchase-charges-how-to-request-a-refund), [Google: помилки](https://aistudio.google.com/docs/troubleshooting.md.txt).
+    Посилання: [Anthropic: умови](https://www.anthropic.com/legal/commercial-terms), [OpenAI: умови](https://openai.com/policies/services-agreement/), [Google Cloud: умови](https://cloud.google.com/terms), [OpenAI: передоплата](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing), [Anthropic: якщо ключ скомпрометовано](https://support.claude.com/en/articles/8384961-what-should-i-do-if-i-suspect-my-api-key-has-been-compromised), [OpenAI: несанкціоновані списання](https://help.openai.com/en/articles/7242625-unauthorized-chatgpt-or-api-credit-purchase-charges-how-to-request-a-refund), [Google: помилки](https://aistudio.google.com/docs/troubleshooting.md.txt).
 
 11. **Витрати в кабінеті.** Довідка Anthropic і OpenAI, документація Google.
-    Що підтверджує: витрати видно в кабінетах трьох компаній; за ключами — в усіх трьох (у Google «per project or API key» на сторінках AI Studio); в OpenAI «Recent usage may take time to appear».
+    Що підтверджує: витрати видно в кабінетах трьох компаній; за ключами — в OpenAI і Google (у Google «per project or API key» на сторінках AI Studio), в Anthropic за ключами показано використання в токенах, а не гроші; в OpenAI «Recent usage may take time to appear».
     Наскільки довіряти: **B**. Затримку показу в Anthropic не знайшов.
     Посилання: [Anthropic](https://support.claude.com/en/articles/9534590-cost-and-usage-reporting-in-the-claude-console), [OpenAI](https://help.openai.com/en/articles/10478918-api-usage-dashboard), [Google](https://aistudio.google.com/docs/billing.md.txt).
 
@@ -425,6 +425,6 @@ Codex (агент OpenAI, <a href={pageUrl('uk', 'practice/04-openai-codex')}>у
     Наскільки довіряти: **C**. Перші три читав за анотаціями й описами. Перше — звіт компанії, яка продає пошук секретів. Друге ще не перевірене іншими фахівцями. Третє перевірене до публікації. Перші три — про ключі розробників. Четверте — один випадок про ключі, які вводили користувачі розширення; це розповідь компанії, яка продає захист від таких випадків.
     Посилання: [GitGuardian](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/), [Gao](https://arxiv.org/abs/2606.12212), [Zeng](https://pure.qub.ac.uk/en/publications/crx-ray-large-scale-detection-of-api-key-leakage-in-browser-exten/), [Obsidian](https://obsidiansecurity.com/blog/small-tools-big-risk-when-browser-extensions-start-stealing-api-keys).
 
-Мої висновки, без вимірювань: «вхід для програм» як спрощення; «на автовимкнення не розраховуй»; ШІ-чат, знімок екрана й папка агента як місця, де ключ не тримають; «ключ із межею» як окремий проєкт із ввімкненою зупинкою; межа як страховка, а не гарантія; порядок «спершу відкликати»; «за ключ, що витік, платиш ти»; п’ять запитань, перш ніж вставити ключ; менеджер паролів для ключа; рішення «коли ключ не потрібен» і «коли це має сенс»; вправа та її вигадані цифри.
+Мої висновки, без вимірювань: «вхід для програм» як спрощення; «на автовимкнення не розраховуй»; ШІ-чат, знімок екрана й папка агента як місця, де ключ не тримають; «ключ із межею» як окремий проєкт з увімкненою зупинкою; межа як страховка, а не гарантія; порядок «спершу відкликати»; «за ключ, що витік, платиш ти»; п’ять запитань, перш ніж вставити ключ; менеджер паролів для ключа; рішення «коли ключ не потрібен» і «коли це має сенс»; вправа та її вигадані цифри.
 
 </Sources>
