@@ -87,7 +87,7 @@ import Sources from '../../../../components/Sources.astro';
 ### Claude Code
 
 - **Бесплатного плана с Claude Code нет.** Вкладка «Code» требует платного плана: Pro, Max, Ultra, Team или Enterprise. Без него приложение предложит подписаться: «you need to subscribe to a paid plan first». В таблице цен у бесплатного плана в строке Claude Code стоит «No». ([быстрый старт приложения](https://code.claude.com/docs/en/desktop-quickstart.md), [цены](https://claude.com/pricing))
-- **Терминальную версию** можно оплачивать и без подписки, по расходу (платишь за использование), через аккаунт Claude Console. Для упражнений гайда это не нужно. ([установка Claude Code](https://code.claude.com/docs/en/setup.md))
+- **Терминальную версию** можно оплачивать и без подписки, по расходу (платишь за использование), через аккаунт Claude Console. Для упражнений гайда это не нужно. Как устроена такая оплата и чем она отличается от подписки — в <a href={pageUrl('ru', 'practice/14-api')}>уроке об API</a>. ([установка Claude Code](https://code.claude.com/docs/en/setup.md))
 - **Неделя по приглашению.** Справка к команде `/passes` пишет: «Share a free week of Claude Code with friends. Only visible if your account is eligible». Условий (нужна ли карта, в каких странах) я не нашёл. Это не бесплатный план, на неё не рассчитывай. ([команды](https://code.claude.com/docs/en/commands.md))
 - Цены: [claude.com/pricing](https://claude.com/pricing).
 
@@ -319,7 +319,7 @@ import Sources from '../../../../components/Sources.astro';
 - **В каком положении переключатель по умолчанию**, на прочитанных страницах не сказано. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md))
 - **Где менять.** claude.ai → Settings → Privacy. Название переключателя у самой компании двоится («Help Improve our AI models» и «Model Improvement»), ищи по смыслу. После выключения новые чаты и сессии кода в будущее обучение не идут; уже использованное не отзывается. ([как менять настройки](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings))
 - **Срок хранения** у личных планов: пять лет, если обучение разрешено, и 30 дней, если нет. Исключения описаны на отдельной странице. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md), [сроки хранения](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data))
-- **Рабочие планы и оплата по расходу.** Team, Enterprise и API (подключение для разработчиков): по умолчанию на коде и запросах из Claude Code не обучают, если организация сама не согласилась. К личному плану это не относится. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md))
+- **Рабочие планы и оплата по расходу.** Team, Enterprise и API (вход для программ, <a href={pageUrl('ru', 'practice/14-api')}>урок об API</a>): по умолчанию на коде и запросах из Claude Code не обучают, если организация сама не согласилась. К личному плану это не относится. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md))
 - **Отзыв.** `/feedback` отправляет копию разговора вместе с кодом; она хранится пять лет. Отдельный вопрос — «можно ли посмотреть запись сессии?»: если ответить «Yes», содержимое файлов уходит как есть. Ответы на опрос и эта запись, по той же странице, для обучения не используются. Идёт ли в обучение сама копия от `/feedback`, страница прямо не говорит. ([данные и обучение](https://code.claude.com/docs/en/data-usage.md))
 
 ### Codex
@@ -417,7 +417,7 @@ import Sources from '../../../../components/Sources.astro';
 
 - **Одобрения.** Вызов, которому нужно одобрение, отклоняется, пока ничто его не одобряет. Так в режиме «Manual»; он стоит по умолчанию, если режим ничем не задан. ([запуск без диалога](https://code.claude.com/docs/en/headless.md), [разрешения](https://code.claude.com/docs/en/permissions.md))
 - **Доверие папке.** Вопроса «доверяешь ли папке» в таком запуске нет: хуки проекта и серверы из файла `.mcp.json` запускаются и в папке, которой ты никогда не доверял; ключ `--bare` это отключает. В чужой папке так не запускай. ([запуск без диалога](https://code.claude.com/docs/en/headless.md))
-- **Расход.** При входе по подписке `claude -p` тратит лимиты подписки: так написано в справке на 7 октября 2026 года. С ключом API счёт отдельный. ([справка об Agent SDK](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan))
+- **Расход.** При входе по подписке `claude -p` тратит лимиты подписки: так написано в справке на 7 октября 2026 года. С ключом API счёт отдельный (что это за ключ и счёт — в <a href={pageUrl('ru', 'practice/14-api')}>уроке об API</a>). ([справка об Agent SDK](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan))
 
 </details>
 

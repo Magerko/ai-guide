@@ -57,6 +57,7 @@ export function buildSidebar() {
     subgroup({ label: 'Первый проект', uk: 'Перший проєкт', dir: 'practice', from: 1, to: 7 }),
     subgroup({ label: 'Настройка под себя', uk: 'Налаштування під себе', dir: 'practice', from: 8, to: 11 }),
     subgroup({ label: 'Несколько агентов', uk: 'Кілька агентів', dir: 'practice', from: 12, to: 13 }),
+    subgroup({ label: 'API', uk: 'API', dir: 'practice', from: 14 }),
   ]);
   const practice = {
     label: 'Агенты на практике',
